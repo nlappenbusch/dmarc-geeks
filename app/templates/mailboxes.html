@@ -57,6 +57,13 @@
       Aktiv
       <span class="hint">Erst ankreuzen, wenn du sicher bist.</span>
     </label>
+    {% if user.is_superadmin %}
+    <label class="check">
+      <input type="checkbox" name="shared" value="true">
+      Für alle Mandanten
+      <span class="hint">Gemeinsames Postfach (z.&nbsp;B. <code>dmarc@dmarc-geeks.ch</code>): Jeder Report geht an den Mandanten, dem die Domain gehört.</span>
+    </label>
+    {% endif %}
     <button type="submit" class="btn-primary">Anlegen</button>
   </form>
   <p class="muted small">Nicht sicher, was reingehört? <a href="/help#mailbox">Felder erklärt &amp; Anbieter-Hinweise</a></p>
@@ -101,11 +108,12 @@ function applyPreset(key) {
   <h2>Konfigurierte Mailboxen</h2>
   {% if mailboxes %}
   <table class="data">
-    <thead><tr><th>Label</th><th>Host</th><th>User</th><th>Folder</th><th>Letzter Poll</th><th>Status</th><th>Aktionen</th></tr></thead>
+    <thead><tr><th>Label</th><th>Gilt für</th><th>Host</th><th>User</th><th>Folder</th><th>Letzter Poll</th><th>Status</th><th>Aktionen</th></tr></thead>
     <tbody>
     {% for m in mailboxes %}
       <tr>
         <td>{{ m.label }}</td>
+        <td>{% if m.tenant_id is none and m.reseller_id is none %}<span class="badge brand small">alle Mandanten</span>{% else %}<span class="muted small">dieser Mandant</span>{% endif %}</td>
         <td>{{ m.host }}:{{ m.port }} {% if m.use_ssl %}<span class="badge ok small">SSL</span>{% endif %}</td>
         <td>{{ m.username }}</td>
         <td>{{ m.folder }}{% if m.move_to_folder %} → {{ m.move_to_folder }}{% endif %}</td>
@@ -132,6 +140,9 @@ function applyPreset(key) {
             </select>
             <button class="btn-link" title="Liest auch gelesene Mails — für Initial-Import">Bestand einlesen</button>
           </form>
+          {% if user.is_superadmin and m.reseller_id is none %}
+          <form method="post" action="/mailboxes/{{ m.id }}/share" style="display:inline" onsubmit="return confirm('{% if m.tenant_id is none %}Postfach nur noch für diesen Mandanten nutzen?{% else %}Postfach für alle Mandanten öffnen? Reports werden dann nach Domain zugeordnet.{% endif %}');"><button class="btn-link">{% if m.tenant_id is none %}nur dieser Mandant{% else %}für alle Mandanten{% endif %}</button></form>
+          {% endif %}
           <form method="post" action="/mailboxes/{{ m.id }}/delete" style="display:inline" onsubmit="return confirm('Mailbox löschen?');"><button class="btn-link danger">löschen</button></form>
         </td>
       </tr>

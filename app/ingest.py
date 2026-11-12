@@ -35,7 +35,23 @@ def _find_domain(db: Session, tenant_id: Optional[int], policy_domain: str,
         from .models import Tenant
         sub = select(Tenant.id).where(Tenant.reseller_id == reseller_id).scalar_subquery()
         q = q.where(Domain.tenant_id.in_(sub))
-    return db.execute(q).scalars().first()
+    return _pick_owner(db.execute(q).scalars().all())
+
+
+def _pick_owner(domains: list[Domain]) -> Optional[Domain]:
+    """Choose the tenant that owns a domain when one mailbox serves several.
+
+    A shared mailbox (e.g. dmarc@<our-zone> for managed DMARC) receives
+    reports for all tenants. If the same domain is registered more than once,
+    the verified entry wins; among several verified ones the first to prove
+    ownership (earliest verified_at) wins. Unverified duplicates stay
+    ambiguous and return None.
+    """
+    if len(domains) <= 1:
+        return domains[0] if domains else None
+    verified = sorted((d for d in domains if d.verified_at is not None),
+                      key=lambda d: (d.verified_at, d.id))
+    return verified[0] if verified else None
 
 
 def _ensure_domain(db: Session, tenant_id: int, policy_domain: str, auto_create: bool) -> Optional[Domain]:
@@ -143,15 +159,18 @@ def ingest_parsed(
             db.add(IngestLog(source=source, filename=filename, status="ignored", message=msg))
             return IngestResult("ignored", msg, parsed=parsed)
     elif tenant_id is None:
-        # try to match an existing domain across tenants (single-domain owner wins)
+        # Shared mailbox: route by policy_domain to the tenant that owns it.
         existing_domains = db.execute(
             select(Domain).where(Domain.name == parsed.policy_domain.lower())
         ).scalars().all()
-        if len(existing_domains) == 1:
-            domain = existing_domains[0]
-        else:
-            msg = ("no tenant context and policy_domain "
-                   f"{parsed.policy_domain!r} matches {len(existing_domains)} domains")
+        domain = _pick_owner(existing_domains)
+        if domain is None:
+            if existing_domains:
+                msg = (f"shared mailbox: domain {parsed.policy_domain!r} is registered "
+                       f"{len(existing_domains)}x, none verified - owner unclear")
+            else:
+                msg = (f"shared mailbox: domain {parsed.policy_domain!r} "
+                       "not registered in any tenant")
             db.add(IngestLog(source=source, filename=filename, status="ignored", message=msg))
             return IngestResult("ignored", msg, parsed=parsed)
     else:
