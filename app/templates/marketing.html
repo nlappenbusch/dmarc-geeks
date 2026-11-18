@@ -633,10 +633,13 @@
     el.dataset.activated = '1';
     var id = el.getAttribute('data-yt');
     if (!id) return;
-    // www.youtube.com (nicht -nocookie) + minimale Params: vermeidet Error 153
-    // bei manchen Embed-Restriction-Modi.
+    // YouTube verlangt seit 2025 einen Referrer, sonst "Fehler 153".
+    // Die Site sendet global Referrer-Policy: same-origin -> fuer den Player
+    // gezielt nur den Origin (https://dmarc-geeks.ch) mitgeben.
     var iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1'
+      + '&origin=' + encodeURIComponent(location.origin);
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.allowFullscreen = true;
     iframe.title = 'DMARC Geeks Erklaervideo';

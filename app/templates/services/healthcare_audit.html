@@ -90,6 +90,10 @@
     <a href="/compliance">Compliance</a>
   </nav>
   <div class="mkt-nav-cta">
+    <button class="theme-toggle-mkt" type="button" onclick="toggleTheme()" title="Hell/Dunkel" aria-label="Hell/Dunkel umschalten">
+      <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
     <a href="/login" class="btn-link">Login</a>
     <a href="/demo" class="btn-primary">🎯 Live-Demo</a>
     <a href="/kontakt" class="btn-primary">📅 Anfragen</a>
@@ -149,7 +153,7 @@
     <p class="section-sub">Ein vollständiger Audit-Lauf — pro Praxis ~4-8 Stunden Arbeit, danach hast du Schwarz-auf-Weiss was sitzt und was nicht.</p>
 
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 24px;">
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">📧 Mail-Infrastruktur</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>SPF, DKIM, DMARC vollständig + funktional</li>
@@ -159,7 +163,7 @@
           <li>Mail-Backup + Aufbewahrungsfristen DSG-konform</li>
         </ul>
       </div>
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">🛡 M365-Tenant-Härtung</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>Conditional Access für Patientendaten</li>
@@ -169,7 +173,7 @@
           <li>EOP-Regeln gegen Phishing + Impersonation</li>
         </ul>
       </div>
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">⚕️ HIN-Anschluss-Check</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>HIN Mail Gateway konfiguriert + zertifiziert</li>
@@ -179,7 +183,7 @@
           <li>SMTP-Relay via HIN für Praxis-Software</li>
         </ul>
       </div>
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">📋 DSG-Compliance-Check</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>Patientendaten-Kommunikation: was geht wohin?</li>
@@ -220,7 +224,7 @@
   <div class="container-mkt">
     <h2 class="section-h">Pakete</h2>
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 24px;">
-      <div style="background:white; border:1px solid var(--border); border-radius:16px; padding: 28px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding: 28px;">
         <h3 style="margin:0 0 4px;">Praxis-Audit</h3>
         <p class="muted small" style="margin:0 0 16px;">Einzel-Praxis · 1 Standort · ≤5 Mailboxen</p>
         <div style="font-size:28px; font-weight:900;">CHF 690</div>
@@ -232,7 +236,7 @@
         </ul>
         <a href="/kontakt?topic=healthcare-audit&amp;package=praxis" class="btn-primary" style="margin-top:18px; display:block; text-align:center;">Buchen →</a>
       </div>
-      <div style="background:white; border:2px solid #16a34a; border-radius:16px; padding: 28px; position: relative;">
+      <div style="background:var(--card); border:2px solid #16a34a; border-radius:16px; padding: 28px; position: relative;">
         <div style="position:absolute; top:-12px; left:24px; background:#16a34a; color:white; padding:4px 12px; border-radius:6px; font-size:11px; font-weight:700; text-transform:uppercase;">⭐ Empfohlen</div>
         <h3 style="margin:0 0 4px;">Praxis + Umsetzung</h3>
         <p class="muted small" style="margin:0 0 16px;">Audit + DMARC-Implementation + M365-Hardening</p>
@@ -246,7 +250,7 @@
         </ul>
         <a href="/kontakt?topic=healthcare-audit&amp;package=praxis-plus" class="btn-primary" style="margin-top:18px; display:block; text-align:center; background:linear-gradient(135deg,#16a34a,#0d9488);">Buchen →</a>
       </div>
-      <div style="background:white; border:1px solid var(--border); border-radius:16px; padding: 28px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding: 28px;">
         <h3 style="margin:0 0 4px;">Klinik / Mehrere Standorte</h3>
         <p class="muted small" style="margin:0 0 16px;">Multi-Standort · ≥20 Mailboxen · komplexer</p>
         <div style="font-size:28px; font-weight:900;">ab CHF 3900</div>

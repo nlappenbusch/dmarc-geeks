@@ -83,6 +83,10 @@
     <a href="/compliance">Compliance</a>
   </nav>
   <div class="mkt-nav-cta">
+    <button class="theme-toggle-mkt" type="button" onclick="toggleTheme()" title="Hell/Dunkel" aria-label="Hell/Dunkel umschalten">
+      <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
     <a href="/login" class="btn-link">Login</a>
     <a href="/demo" class="btn-primary">🎯 Live-Demo</a>
     <a href="/kontakt" class="btn-primary">📅 Anfragen</a>
@@ -143,7 +147,7 @@
 
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; margin-top: 24px;">
 
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">📧 Mail-Setup</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>Eigene Praxis-Domain (statt @gmail.com)</li>
@@ -154,7 +158,7 @@
         </ul>
       </div>
 
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">📚 Praxis-Software (PMS)</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>Auswahl/Evaluation: Vitomed, Pegasos, ePrax, Solutio</li>
@@ -165,7 +169,7 @@
         </ul>
       </div>
 
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">🎥 Video-Sprechstunde</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>DSG-konforme Plattform-Wahl (NICHT Zoom-Free)</li>
@@ -176,7 +180,7 @@
         </ul>
       </div>
 
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">☁️ Cloud-Storage</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>Keine US-Cloud für Patient·innen-Daten</li>
@@ -187,7 +191,7 @@
         </ul>
       </div>
 
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">📅 Termin- &amp; Erinnerungs-Tools</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>Online-Buchung DSG-konform (Calendly? Doctolib? SimplyBook?)</li>
@@ -198,7 +202,7 @@
         </ul>
       </div>
 
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">💻 Geräte-Sicherheit</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>Festplatten-Verschlüsselung (BitLocker / FileVault)</li>
@@ -209,7 +213,7 @@
         </ul>
       </div>
 
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">📜 DSG-Dokumentation</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>Verzeichnis der Verarbeitungstätigkeiten (revDSG-Pflicht)</li>
@@ -220,7 +224,7 @@
         </ul>
       </div>
 
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding: 22px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding: 22px;">
         <div style="font-size:24px; margin-bottom: 8px;">🚨 Notfall &amp; Datenpanne</div>
         <ul style="padding-left:20px; line-height:1.8; font-size:13.5px;">
           <li>Notfall-Protokoll bei IT-Ausfall</li>
@@ -265,7 +269,7 @@
     <h2 class="section-h">Pakete</h2>
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 24px;">
 
-      <div style="background:white; border:1px solid var(--border); border-radius:16px; padding: 28px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding: 28px;">
         <h3 style="margin:0 0 4px;">IT-Audit Light</h3>
         <p class="muted small" style="margin:0 0 16px;">Einzel-Praxis · Bestandsaufnahme + Empfehlungen</p>
         <div style="font-size:28px; font-weight:900;">CHF 690</div>
@@ -280,7 +284,7 @@
         <a href="/kontakt?topic=psychotherapie-it&amp;package=light" class="btn-primary" style="margin-top:18px; display:block; text-align:center;">Buchen →</a>
       </div>
 
-      <div style="background:white; border:2px solid #7c3aed; border-radius:16px; padding: 28px; position: relative;">
+      <div style="background:var(--card); border:2px solid #7c3aed; border-radius:16px; padding: 28px; position: relative;">
         <div style="position:absolute; top:-12px; left:24px; background:#7c3aed; color:white; padding:4px 12px; border-radius:6px; font-size:11px; font-weight:700; text-transform:uppercase;">⭐ Empfohlen</div>
         <h3 style="margin:0 0 4px;">Komplett-Setup</h3>
         <p class="muted small" style="margin:0 0 16px;">Audit + Umsetzung + 6 Monate Begleitung</p>
@@ -298,7 +302,7 @@
         <a href="/kontakt?topic=psychotherapie-it&amp;package=komplett" class="btn-primary" style="margin-top:18px; display:block; text-align:center; background:linear-gradient(135deg,#7c3aed,#6366f1);">Buchen →</a>
       </div>
 
-      <div style="background:white; border:1px solid var(--border); border-radius:16px; padding: 28px;">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding: 28px;">
         <h3 style="margin:0 0 4px;">Gemeinschaftspraxis</h3>
         <p class="muted small" style="margin:0 0 16px;">Mehrere Therapeut·innen · gemeinsames IT-Setup</p>
         <div style="font-size:28px; font-weight:900;">ab CHF 4900</div>

@@ -147,7 +147,7 @@
       </p>
 
       {% if result_grade %}
-      <div style="background:white; border:1px solid var(--border); border-radius:14px; padding:24px; margin: 24px auto; max-width: 540px; text-align:left; box-shadow: 0 4px 24px rgba(0,0,0,0.04);">
+      <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; margin: 24px auto; max-width: 540px; text-align:left; box-shadow: 0 4px 24px rgba(0,0,0,0.04);">
         <div style="display:grid; grid-template-columns: auto 1fr; gap: 20px; align-items:center;">
           <div style="
             background: {% if result_grade == 'A' %}linear-gradient(135deg,#16a34a,#059669){% elif result_grade == 'B' %}linear-gradient(135deg,#16a34a,#65a30d){% elif result_grade == 'C' %}linear-gradient(135deg,#d97706,#ca8a04){% elif result_grade == 'D' %}linear-gradient(135deg,#dc2626,#d97706){% else %}linear-gradient(135deg,#991b1b,#dc2626){% endif %};
