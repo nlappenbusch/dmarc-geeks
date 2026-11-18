@@ -10,6 +10,7 @@ PTR / TLS aus Received-Header / DNSBL-Lookup via Spamhaus.
 from __future__ import annotations
 
 import email
+import ipaddress
 import json
 import logging
 import re
@@ -93,40 +94,105 @@ def _parse_authentication_results(headers: list[str]) -> dict[str, str]:
     return out
 
 
-_IP_RE = re.compile(r"\[?(\d{1,3}(?:\.\d{1,3}){3})\]?|\[?([0-9a-fA-F:]+)\]?")
-_TLS_RE = re.compile(r"\(using ([A-Za-z0-9.-]+)\)|\(version=([A-Za-z0-9.-]+)\s+cipher", re.IGNORECASE)
+_BRACKET_IP_RE = re.compile(r"\[(?:IPv6:)?([0-9A-Fa-f:.]+)\]")
+_BARE_IPV4_RE = re.compile(r"(?<![\d.])(\d{1,3}(?:\.\d{1,3}){3})(?![\d.])")
+_SPF_IP_RE = re.compile(
+    r"designates\s+([0-9A-Fa-f:.]+)\s+as\s+permitted|client-ip=([0-9A-Fa-f:.]+)",
+    re.IGNORECASE,
+)
+_TLS_RE = re.compile(r"using\s+(TLSv?[\d.]+)|version=(TLSv?[\d._]+)", re.IGNORECASE)
 
 
-def _extract_sender_ip(received_headers: list[str]) -> Optional[str]:
-    """Aus dem aeltesten Received-Header (am Ende der Liste) die externe IP rausziehen."""
-    if not received_headers:
+def _public_ip(candidate: str) -> Optional[str]:
+    """Gibt die IP normalisiert zurueck, wenn sie gueltig UND oeffentlich ist."""
+    try:
+        ip = ipaddress.ip_address(candidate.strip())
+    except ValueError:
         return None
-    # Letzter Header = erster Hop (Sender). Suche nach erster IPv4/IPv6, die nicht privat ist.
-    last = received_headers[-1]
-    for m in _IP_RE.finditer(last):
-        ip = m.group(1) or m.group(2)
-        if not ip:
+    return str(ip) if ip.is_global else None
+
+
+def _received_from_part(header: str) -> str:
+    """Nur den 'from …'-Teil eines Received-Headers (bis ' by '), ohne Zeilenumbrueche."""
+    flat = " ".join(header.split())
+    m = re.match(r"\s*from\s+(.*?)(?:\s+by\s+|$)", flat, re.IGNORECASE)
+    return m.group(1) if m else ""
+
+
+def _sender_hop(received_headers: list[str]) -> tuple[Optional[str], Optional[int]]:
+    """Den Hop finden, ueber den die Mail aus dem Internet bei uns ankam:
+    oberster Received-Header, dessen from-Teil eine oeffentliche IP enthaelt.
+    Returns (ip, index im Header-Stack)."""
+    for idx, h in enumerate(received_headers):
+        frm = _received_from_part(h)
+        if not frm:
             continue
-        # private/loopback skippen
-        if ip.startswith(("127.", "10.", "192.168.")) or ip == "::1":
-            continue
-        if ip.startswith("172."):
-            parts = ip.split(".")
-            if len(parts) >= 2 and 16 <= int(parts[1]) <= 31:
-                continue
-        return ip
-    return None
+        for rx in (_BRACKET_IP_RE, _BARE_IPV4_RE):
+            for m in rx.finditer(frm):
+                ip = _public_ip(m.group(1))
+                if ip:
+                    return ip, idx
+    return None, None
+
+
+def _extract_sender_ip(received_headers: list[str], ar_headers: Optional[list[str]] = None) -> Optional[str]:
+    """Sender-IP = die IP, die sich mit unserem MX verbunden hat.
+
+    1. Bevorzugt aus dem SPF-Ergebnis ('designates X as permitted sender' / client-ip=),
+       weil genau diese IP vom empfangenden Server geprueft wurde.
+    2. Sonst der oberste Received-Hop mit oeffentlicher IP im from-Teil.
+    Nie mehr Freitext-Matches wie das 'b' aus 'by' (alter IPv6-Regex-Bug).
+    """
+    for h in ar_headers or []:
+        for m in _SPF_IP_RE.finditer(h):
+            ip = _public_ip(m.group(1) or m.group(2) or "")
+            if ip:
+                return ip
+    ip, _ = _sender_hop(received_headers)
+    return ip
 
 
 def _extract_tls(received_headers: list[str]) -> Optional[str]:
-    """TLS-Version aus dem letzten 'from'-hop -- das ist unser eigener MX."""
+    """TLS-Version des Hops, ueber den die Mail bei uns ankam (Fallback: irgendein Hop)."""
     if not received_headers:
         return None
-    first_hop = received_headers[0]  # newest = unsere Annahme
-    m = _TLS_RE.search(first_hop)
-    if m:
-        return (m.group(1) or m.group(2) or "").upper()
+    _, idx = _sender_hop(received_headers)
+    order = ([received_headers[idx]] if idx is not None else []) + list(received_headers)
+    for h in order:
+        m = _TLS_RE.search(h)
+        if m:
+            v = (m.group(1) or m.group(2) or "").upper().replace("_", ".")
+            if v.startswith("TLS") and not v.startswith("TLSV"):
+                v = "TLSV" + v[3:]
+            return v.replace("TLSV", "TLSv")
+    # ESMTPS ohne Versionsangabe = TLS, Version unbekannt
+    if idx is not None and re.search(r"\bwith\s+E?SMTPS", received_headers[idx], re.IGNORECASE):
+        return "TLS"
     return None
+
+
+_SPAMD_RESULT_RE = re.compile(r"\[\s*(-?\d+(?:\.\d+)?)\s*/\s*-?\d+(?:\.\d+)?\s*\]")
+_SPAMD_SYMBOL_RE = re.compile(r"([A-Z][A-Z0-9_]+)\((-?\d+(?:\.\d+)?)\)")
+
+
+def _parse_rspamd(msg: Message) -> tuple[Optional[float], list[tuple[str, float]]]:
+    """rspamd-Score + Symbole. Mailcow schreibt 'X-Spamd-Result: default: False [4.07 / 15.00]; SYM(2.00)[...]'."""
+    symbols: list[tuple[str, float]] = []
+    score: Optional[float] = None
+    spamd = " ".join((msg.get("X-Spamd-Result") or "").split())
+    if spamd:
+        m = _SPAMD_RESULT_RE.search(spamd)
+        if m:
+            score = float(m.group(1))
+        symbols = [(n, float(v)) for n, v in _SPAMD_SYMBOL_RE.findall(spamd)]
+        symbols.sort(key=lambda x: -x[1])
+    if score is None:
+        raw = (_get_first(msg, "X-Rspamd-Score") or _get_first(msg, "X-Spam-Score")).strip().rstrip(",")
+        try:
+            score = float(raw) if raw else None
+        except ValueError:
+            score = None
+    return score, symbols
 
 
 def _reverse_dns(ip: str) -> Optional[str]:
@@ -268,11 +334,12 @@ _HELO_RE = re.compile(r"\bfrom\s+([A-Za-z0-9.\-]+)", re.IGNORECASE)
 
 
 def _extract_helo(received_headers: list[str]) -> Optional[str]:
-    """HELO-Hostname aus dem letzten Received-Header (Sender-Hop)."""
+    """HELO-Hostname des Hops, ueber den die Mail bei uns ankam."""
     if not received_headers:
         return None
-    last = received_headers[-1]
-    m = _HELO_RE.search(last)
+    _, idx = _sender_hop(received_headers)
+    hop = received_headers[idx] if idx is not None else received_headers[-1]
+    m = _HELO_RE.search(hop)
     return m.group(1).rstrip(".") if m else None
 
 
@@ -343,12 +410,13 @@ def score_email(raw_email: str) -> ScoreBreakdown:
         breakdown.sender_domain = from_addr.rsplit("@", 1)[1].lower()
 
     received_headers = msg.get_all("Received") or []
-    breakdown.sender_ip = _extract_sender_ip(received_headers)
+    ar_headers = msg.get_all("Authentication-Results") or []
+    breakdown.sender_ip = _extract_sender_ip(
+        received_headers, ar_headers + (msg.get_all("Received-SPF") or []))
 
     # ============================================================================
     # 1) SPF — Authentication-Results + tatsächlicher DNS-Record
     # ============================================================================
-    ar_headers = msg.get_all("Authentication-Results") or []
     ar = _parse_authentication_results(ar_headers)
 
     spf_record = _fetch_spf_record(breakdown.sender_domain) if breakdown.sender_domain else None
@@ -544,7 +612,14 @@ def score_email(raw_email: str) -> ScoreBreakdown:
     if breakdown.sender_ip:
         listed, info = _spamhaus_listed(breakdown.sender_ip)
         max_s = _WEIGHTS["dnsbl"]
-        if not listed:
+        if not listed and info != "clean":
+            breakdown.checks.append(CheckResult(
+                key="dnsbl", label="Blacklist-Check", status="skip",
+                score=0.0, max_score=0.0,
+                detail=("IPv6-Absender — Blacklist-Abfrage nur für IPv4" if "IPv6" in info
+                        else "Blacklist-Abfrage gerade nicht möglich — zählt nicht in den Score"),
+            ))
+        elif not listed:
             breakdown.checks.append(CheckResult(
                 key="dnsbl", label="Blacklist-Check", status="pass",
                 score=max_s, max_score=max_s,
@@ -560,18 +635,10 @@ def score_email(raw_email: str) -> ScoreBreakdown:
 
     # 5) rspamd-Score aus dem Header (Mailcow setzt ihn).
     # Wenn KEIN rspamd-Header gefunden -> Check SKIPPEN (nicht prüfbar).
-    rspamd_score_str = (
-        _get_first(msg, "X-Spam-Score") or
-        _get_first(msg, "X-Rspamd-Score") or
-        ""
-    ).strip().rstrip(",")
+    rs, rs_symbols = _parse_rspamd(msg)
     max_s = _WEIGHTS["rspamd"]
-    try:
-        rs = float(rspamd_score_str) if rspamd_score_str else None
-    except ValueError:
-        rs = None
     if rs is not None:
-        # rspamd: niedriger = besser. Negativ = "harmlos". > 5 = wahrscheinlich Spam.
+        # rspamd: niedriger = besser. Negativ = "harmlos". Ab 6 setzt Mailcow das Spam-Flag.
         if rs < 0:
             pct = 1.0
         elif rs < 3:
@@ -580,18 +647,23 @@ def score_email(raw_email: str) -> ScoreBreakdown:
             pct = max(0.1, 0.4 - (rs - 3) / 10)
         else:
             pct = 0.0
-        status = "pass" if pct > 0.8 else "warn" if pct > 0.4 else "fail"
+        status = "pass" if rs < 3 else "warn" if rs < 6 else "fail"
+        top = [f"{name} (+{val:.2f})" for name, val in rs_symbols if val > 0][:5]
+        detail = f"rspamd-Score: {rs:+.2f} (niedriger = besser, ab 6 Spam-Markierung)"
+        if top:
+            detail += " · grösste Treiber: " + ", ".join(top)
         breakdown.checks.append(CheckResult(
             key="rspamd", label="Spam-Score (rspamd)", status=status,
             score=max_s * pct, max_score=max_s,
-            detail=f"rspamd-Score: {rs:+.2f} (niedriger = besser)",
+            detail=detail,
+            raw_evidence="\n".join(f"{name}: {val:+.2f}" for name, val in rs_symbols) or None,
         ))
     else:
         # SKIP: kein rspamd-Header gefunden -> dieser Check zählt nicht
         breakdown.checks.append(CheckResult(
             key="rspamd", label="Spam-Score (rspamd)", status="skip",
             score=0.0, max_score=0.0,
-            detail="Kein rspamd-Header — Score auf empfangenden Mailserver angewiesen, der ihn nicht setzt",
+            detail="Kein rspamd-Header in der Mail gefunden",
         ))
 
     # 6) List-Unsubscribe-Header — nur für Bulk-Mail relevant (heuristisch).

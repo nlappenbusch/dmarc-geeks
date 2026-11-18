@@ -4,6 +4,8 @@
   --bg-elev: #ffffff;
   --surface: #ffffff;
   --surface-soft: #fafbfd;
+  --card: var(--surface);      /* von vielen Marketing-Templates genutzt */
+  --input-bg: #ffffff;
   --border: #e3e7ec;
   --border-strong: #cbd5e1;
   --text: #1f2937;
@@ -26,6 +28,8 @@
   --bg-elev: #111827;
   --surface: #111827;
   --surface-soft: #0f172a;
+  --card: #111827;
+  --input-bg: #0f172a;
   --border: #1f2937;
   --border-strong: #334155;
   --text: #e2e8f0;

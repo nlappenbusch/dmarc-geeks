@@ -9,6 +9,16 @@
  * Touch:    erster Tap auf Trigger oeffnet Menu (preventDefault),
  *           zweiter Tap navigiert.
  */
+/* Hell/Dunkel-Umschalter fuer ALLE Marketing-Seiten. Viele Seiten haben den
+ * Knopf (onclick="toggleTheme()"), aber keine eigene Funktion — diese hier
+ * greift immer, Seiten mit eigener Funktion behalten ihre. */
+if (typeof window.toggleTheme !== 'function') {
+  window.toggleTheme = function() {
+    const isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (_) {}
+  };
+}
+
 (function() {
   'use strict';
 

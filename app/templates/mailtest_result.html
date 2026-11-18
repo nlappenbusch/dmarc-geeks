@@ -198,6 +198,20 @@
     .mtr-check details summary::before { content: '▸'; font-size: 11px; transition: transform .15s; }
     .mtr-check details[open] summary::before { transform: rotate(90deg); }
     .mtr-check details summary:hover { background: var(--card, #fff); color: var(--brand, #2563eb); }
+    .mtr-notice { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; padding: 10px 14px;
+      border-radius: 8px; margin-bottom: 18px; font-size: 13.5px; }
+    /* Dark Mode: Flaechen, die oben mit festen Hellfarben arbeiten */
+    :root.dark .mtr-notice { background: rgba(37,99,235,.15); color: #bfdbfe; border-color: rgba(96,165,250,.4); }
+    :root.dark .mtr-head, :root.dark .mtr-check, :root.dark .mtr-meta-line, :root.dark .mha-section { box-shadow: none; }
+    :root.dark .mtr-icon-skip { background: #334155; color: #cbd5e1; }
+    :root.dark .mtr-check .fix-hint { background: rgba(59,130,246,.10); color: var(--text); }
+    :root.dark .mtr-check .fix-hint code { background: rgba(96,165,250,.18); color: #dbeafe; }
+    :root.dark .mtr-btn.success, :root.dark .mha-hop-tls, :root.dark .mha-status-pass { color: #4ade80; }
+    :root.dark .mha-status-fail, :root.dark .mtr-unlock-err { color: #f87171; }
+    :root.dark .mha-status-warn { color: #fbbf24; }
+    :root.dark .mtr-unlock-form input { color: var(--text); background: var(--input-bg); }
+    :root.dark .mtr-weather-score { background: rgba(15,23,42,.88); color: #f1f5f9; }
+    :root.dark .mtr-weather-score-out { color: #94a3b8; }
   </style>
 </head>
 <body class="mkt mkt-v3">
@@ -417,7 +431,7 @@
   </div>
 
   {% if request.query_params.get('rescored') %}
-  <div style="background:#dbeafe; border: 1px solid #93c5fd; padding: 10px 14px; border-radius: 8px; margin-bottom: 18px; font-size: 13.5px;">
+  <div class="mtr-notice">
     🔄 Re-Score abgeschlossen — alle Checks mit aktueller Scoring-Logik neu berechnet.
   </div>
   {% endif %}
