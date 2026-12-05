@@ -14,7 +14,7 @@ from .database import Base, SessionLocal, engine
 from .middleware import RequestContextMiddleware, SecurityHeadersMiddleware
 from .models import CustomerProfile, Reseller, Tenant, TenantSettings, User
 from .routers import (admin, admin_leads, api, api_keys, audit as audit_router, auth, auth_extra, dashboard,
-                      dns_check, domains, generator, help as help_router, mail_tester, mailboxes, marketing,
+                      dns_check, domains, generator, help as help_router, lead_api, mail_tester, mailboxes, marketing,
                       newsletter, report_pdf, reports, reseller as reseller_router,
                       sender_kb as sender_kb_router,
                       settings as settings_router, snapshot as snapshot_router,
@@ -170,6 +170,11 @@ def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title="DMARC Aggregator", lifespan=lifespan)
     app.add_middleware(SecurityHeadersMiddleware)
+    # CORS nur für die öffentliche Lead-API (Marketing-Sites wie lappenbusch.ch)
+    from fastapi.middleware.cors import CORSMiddleware
+    app.add_middleware(CORSMiddleware, allow_origins=lead_api.LEAD_API_ORIGINS,
+                       allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
+                       allow_credentials=False, max_age=600)
     app.add_middleware(RequestContextMiddleware)
     app.add_middleware(
         SessionMiddleware,
@@ -215,6 +220,7 @@ def create_app() -> FastAPI:
     app.include_router(newsletter.router)
     app.include_router(snapshot_router.router)
     app.include_router(api.router)
+    app.include_router(lead_api.router)
 
     @app.get("/healthz")
     def healthz():

@@ -316,6 +316,10 @@ def notify_domain_check(request: Request, tool: str, domain: str) -> None:
     if not domain or "." not in domain:
         return
     domain = domain.strip().lower().rstrip(".")
+    # Test-/Platzhalter-Domains und Grosskonzerne sind keine Leads
+    from .lead_api import ENTERPRISE, is_junk_domain
+    if is_junk_domain(domain) or domain in ENTERPRISE:
+        return
     session_key = "lead_notified"
     notified = set(request.session.get(session_key, []))
     fp = f"{tool}::{domain}"
