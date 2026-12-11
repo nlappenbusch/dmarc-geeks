@@ -1275,6 +1275,6 @@ function quizAnswer(btn, num, correct) {
 
 → [Mail-Health-Check für deine Domain](/check) — siehst in 5 Sekunden, wie dein SPF, DKIM und DMARC aktuell stehen und ob du Forward-Probleme zu erwarten hast.
 
-→ [Wozu eigentlich DMARC?](/wissen/dmarc-warum-ueberhaupt) — der Geschäftsführer-Einstieg ohne Tech-Jargon.
+→ [Wozu eigentlich DMARC?](/blog/dmarc-warum-ueberhaupt) — der Geschäftsführer-Einstieg ohne Tech-Jargon.
 
 → Du betreibst einen Mailserver und brauchst SRS/ARC-Setup? [Schreib uns](/kontakt?topic=audit) — wir machen das als Festpreis-Audit.
