@@ -40,6 +40,13 @@ def _extract_token(addr: str, domain: str) -> Optional[str]:
     return m.group(1).lower() if m else None
 
 
+def _mailtest_domains(s) -> list[str]:
+    """MAILTEST_DOMAIN plus fruehere Domains (MAILTEST_DOMAIN_ALIASES, kommagetrennt),
+    damit alte Testadressen nach einem Domainwechsel weiter erkannt werden."""
+    doms = [s.mailtest_domain] + [d.strip() for d in (s.mailtest_domain_aliases or "").split(",")]
+    return [d for d in dict.fromkeys(doms) if d]
+
+
 def _mirror_mailtest_to_lead(db, test: MailTest, breakdown) -> bool:
     """Erstellt/updated einen LeadSnapshot fuer die Sender-Domain dieser
     Test-Mail. Source = 'mailtest-incoming'. Email + Domain ist Pflicht.
@@ -310,7 +317,11 @@ def poll_mailtest_inbox() -> dict:
                     for c in candidates:
                         if not c:
                             continue
-                        t = _extract_token(c, s.mailtest_domain)
+                        t = None
+                        for dom in _mailtest_domains(s):
+                            t = _extract_token(c, dom)
+                            if t:
+                                break
                         if t:
                             token = t
                             matched_for = c

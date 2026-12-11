@@ -73,6 +73,7 @@ class Settings(BaseSettings):
     # <token>@<diese-Domain>). Mailcow muss einen Catch-All auf diese Domain
     # haben, der in MAILTEST_IMAP_* landet.
     mailtest_domain: str = Field(default="", alias="MAILTEST_DOMAIN")
+    mailtest_domain_aliases: str = Field(default="", alias="MAILTEST_DOMAIN_ALIASES")
     # IMAP-Zugang zur Catch-All-Mailbox des Mail-Testers (NICHT als Mailbox-Eintrag
     # in der DB anlegen -- separater System-Account)
     mailtest_imap_host: str = Field(default="", alias="MAILTEST_IMAP_HOST")

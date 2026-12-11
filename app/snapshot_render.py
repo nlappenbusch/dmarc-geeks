@@ -159,7 +159,7 @@ Wir bauen sowas regelmässig für Schweizer KMU und MSPs: DMARC-Einführung ohne
 Liebe Grüsse aus dem Zürcher Unterland
 Nils Lappenbusch
 DMARC Compass · https://dmarc-compass.ch
-+41 77 950 31 52 · nils@dmarc-geeks.ch
++41 77 950 31 52 · service@dmarc-compass.ch
 
 --
 P.S.: Falls ihr das schon auf dem Schirm habt – gerne ignorieren. Ich schreibe nicht massenhaft, sondern habe gezielt 10–20 Domains aus eurer Branche angeschaut.
@@ -539,7 +539,7 @@ Plus: hier ein Direkt-Link auf eure aktuelle Diagnose:
 
 Liebe Grüsse
 Nils Lappenbusch
-+41 77 950 31 52 · nils@dmarc-geeks.ch
++41 77 950 31 52 · service@dmarc-compass.ch
 """,
     },
     3: {
@@ -553,7 +553,7 @@ Mail-Sicherheit ist nicht jedermanns Priorität — ich versteh's. Wenn ihr es t
   Nils Lappenbusch
   DMARC Compass
   +41 77 950 31 52
-  nils@dmarc-geeks.ch
+  service@dmarc-compass.ch
   https://dmarc-compass.ch/services/dmarc
 
 Falls du gerade nicht buchen aber meine Cheatsheets im Postfach haben willst:
@@ -816,7 +816,7 @@ def render_cold_mail_html(domain: str, score: dict, *, first_name: str = "",
         <div style="font-size:12.5px;">
           <span style="font-weight:600;color:#16a34a;">📞 +41 77 950 31 52</span>
           &nbsp;·&nbsp;
-          <a href="mailto:nils@dmarc-geeks.ch" style="color:#2563eb;text-decoration:none;">nils@dmarc-geeks.ch</a>
+          <a href="mailto:service@dmarc-compass.ch" style="color:#2563eb;text-decoration:none;">service@dmarc-compass.ch</a>
           &nbsp;·&nbsp;
           <a href="https://dmarc-compass.ch" style="color:#2563eb;text-decoration:none;">dmarc-compass.ch</a>
         </div>
