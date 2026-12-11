@@ -123,7 +123,7 @@ def render_snapshot_html(domain: str, result: dict, score: dict) -> str:
   {_detail("mta_sts")}{_detail("tls_rpt")}{_detail("bimi")}
 
   <div class="foot">
-    <span>Erstellt von dmarc-compass.ch · Mail-Security-Audit · Schweiz</span>
+    <span>Erstellt mit DMARC Compass · dmarc-compass.ch · Schweiz</span>
     <span>Kontakt: <a href="https://dmarc-compass.ch/kontakt">dmarc-compass.ch/kontakt</a></span>
   </div>
 </div></body></html>"""
@@ -137,7 +137,7 @@ _COLD_MAIL_TEMPLATE = """Betreff: {subject}
 
 Hallo{name_part},
 
-ich habe mir heute kurz die Mail-Sicherheit UND Zustellbarkeit von {domain} angeschaut – beides hängt an den gleichen DNS-Records (SPF/DKIM/DMARC), und ich mache das regelmässig für Schweizer KMU.
+ich habe mir heute kurz die Mail-Sicherheit UND Zustellbarkeit von {domain} angeschaut – beides hängt an den gleichen DNS-Records (SPF/DKIM/DMARC), und genau dafür habe ich DMARC Compass gebaut.
 
 {hook}
 
@@ -154,7 +154,7 @@ Was zuerst angehen:
 
 Falls du den vollständigen 1-Pager-Bericht (PDF, 7 Checks im Detail) haben möchtest – einfach kurz auf diese Mail antworten, dann schicke ich ihn dir per E-Mail.
 
-Wir bauen sowas regelmässig für Schweizer KMU und MSPs: DMARC-Einführung ohne Mail-Ausfall, ab CHF 490 als Audit, ab CHF 1990 als Voll-Migration. Auch als White-Label für Agenturen.
+Mit DMARC Compass seht ihr laufend, wer in eurem Namen sendet und wann ihr DMARC sicher verschärfen könnt. Gratis für einzelne Domains, auch als White-Label für Agenturen: https://dmarc-compass.ch
 
 Liebe Grüsse aus dem Zürcher Unterland
 Nils Lappenbusch
@@ -341,88 +341,6 @@ def _industry_cta_html(industry: str, brand_color: str = "#2563eb") -> str:
             'text-decoration:none;font-weight:600;">→ Tool im Detail</a>'
             '</div></td></tr></table>'
         )
-    elif industry == "healthcare":
-        return (
-            '<table cellpadding="0" cellspacing="0" border="0" style="width:100%;'
-            'margin:14px 0 18px 0;border-collapse:separate;background:linear-gradient'
-            '(135deg, rgba(22,163,74,.05), rgba(13,148,136,.05));border:1px solid rgba(22,163,74,.25);'
-            'border-radius:12px;"><tr><td style="padding:18px 22px;">'
-            '<div style="font-weight:700;font-size:14px;color:#1f2937;margin-bottom:6px;">'
-            '⚕️ Healthcare-Sonderfall: HIN-Anschluss + DSG-Patientendaten</div>'
-            '<div style="color:#475569;font-size:13.5px;line-height:1.6;">'
-            'Praxen, Kliniken und Therapeut*innen haben besondere Anforderungen: '
-            '<strong>HIN-Anschluss</strong> für FHIR/HL7-Austausch, DSG-Konformität bei '
-            'Patientendaten, und je nach Verband (FMH/SSO/mfe) konkrete IT-Sicherheits-'
-            'Vorgaben. Wir machen <strong>Mail-Infrastruktur + M365-Tenant-Audits</strong> '
-            'für Healthcare ab CHF 690 — inkl. HIN-Anbindung wenn nötig.<br><br>'
-            f'<a href="https://dmarc-compass.ch/services/healthcare-audit" style="color:#0d9488;'
-            'text-decoration:none;font-weight:600;">→ Healthcare-IT-Audit ansehen</a> &nbsp;·&nbsp; '
-            f'<a href="https://dmarc-compass.ch/services/hin" style="color:#0d9488;'
-            'text-decoration:none;font-weight:600;">→ HIN-Service</a>'
-            '</div></td></tr></table>'
-        )
-    elif industry == "psychotherapie":
-        return (
-            '<table cellpadding="0" cellspacing="0" border="0" style="width:100%;'
-            'margin:14px 0 18px 0;border-collapse:separate;background:linear-gradient'
-            '(135deg, rgba(124,58,237,.05), rgba(99,102,241,.05));border:1px solid rgba(124,58,237,.3);'
-            'border-radius:12px;"><tr><td style="padding:18px 22px;">'
-            '<div style="font-weight:700;font-size:14px;color:#1f2937;margin-bottom:6px;">'
-            '🧠 Psychotherapie-Spezifikum: PsyG + Anordnungsmodell + Berufsgeheimnis</div>'
-            '<div style="color:#475569;font-size:13.5px;line-height:1.6;">'
-            'Psychotherapeut·innen mit PsyG-Bewilligung (FSP/ASP/SBAP/SVNP) haben '
-            'besondere IT-Anforderungen: <strong>Schweigepflicht nach StGB 321</strong>, '
-            '<strong>Anordnungsmodell-Korrespondenz</strong> mit Krankenkassen seit '
-            '07/2022, revDSG-Vorgaben für Therapie-Notizen, DSG-konforme Video-Sprech'
-            'stunde. Wir machen <strong>komplette IT-Begleitung</strong> für eure Praxis '
-            '— Mail, Praxis-Software, Cloud, Video, Dokumentation. Audit ab CHF 690, '
-            'Komplett-Setup ab CHF 2490.<br><br>'
-            f'<a href="https://dmarc-compass.ch/services/psychotherapie-it" '
-            'style="color:#7c3aed;text-decoration:none;font-weight:600;">→ Psychotherapie-IT ansehen</a>'
-            '</div></td></tr></table>'
-        )
-    elif industry == "therapie":
-        return (
-            '<table cellpadding="0" cellspacing="0" border="0" style="width:100%;'
-            'margin:14px 0 18px 0;border-collapse:separate;background:linear-gradient'
-            '(135deg, rgba(132,204,22,.05), rgba(16,185,129,.05));border:1px solid rgba(132,204,22,.3);'
-            'border-radius:12px;"><tr><td style="padding:18px 22px;">'
-            '<div style="font-weight:700;font-size:14px;color:#1f2937;margin-bottom:6px;">'
-            '🌿 Naturheil/Komplementärmedizin: DSG + EMR/RME-tauglich</div>'
-            '<div style="color:#475569;font-size:13.5px;line-height:1.6;">'
-            'Komplementärtherapeut·innen, Naturheilpraktiker·innen, Osteopath·innen, '
-            'TCM-/Akupunktur-Praktizierende: euer Beruf lebt vom Vertrauen. Patienten- '
-            'und Krankenkassen-Korrespondenz muss <strong>DSG-konform</strong> laufen, sonst '
-            'drohen revDSG-Bussgelder (bis CHF 250\'000) und ASCA/OdA AM-Probleme. '
-            'Wir machen einen <strong>spezifischen Mini-Audit</strong> für eure Praxis '
-            'ab CHF 590 — inkl. DSG-Dokumentation.<br><br>'
-            f'<a href="https://dmarc-compass.ch/services/therapie-audit" style="color:#65a30d;'
-            'text-decoration:none;font-weight:600;">→ KomplMed-Audit ansehen</a> &nbsp;·&nbsp; '
-            f'<a href="https://dmarc-compass.ch/services/dmarc" style="color:#65a30d;'
-            'text-decoration:none;font-weight:600;">→ Mail-Setup-Service</a>'
-            '</div></td></tr></table>'
-        )
-    elif industry == "finma":
-        return (
-            '<table cellpadding="0" cellspacing="0" border="0" style="width:100%;'
-            'margin:14px 0 18px 0;border-collapse:separate;background:linear-gradient'
-            '(135deg, rgba(220,38,38,.04), rgba(245,158,11,.04));border:1px solid rgba(220,38,38,.2);'
-            'border-radius:12px;"><tr><td style="padding:18px 22px;">'
-            '<div style="font-weight:700;font-size:14px;color:#1f2937;margin-bottom:6px;">'
-            '🏛 FINMA-Aufsicht: Mail-Sicherheit als Compliance-Pflicht</div>'
-            '<div style="color:#475569;font-size:13.5px;line-height:1.6;">'
-            'FINMA-Rundschreiben 2023/1 + 2018/3 (Operative Risiken / Outsourcing) '
-            'fordern <strong>Mail-Authentifizierung</strong> als Teil der ICT-Sicherheit. '
-            'Banken, Vermögensverwalter und Versicherungs-Broker müssen DMARC + SPF + DKIM '
-            'nachweisen können — bei Audit, Inspection, ISAE 3402. Wir machen den '
-            '<strong>FINMA-Compliance-Audit für Mail-Infrastruktur</strong> mit Audit-Brief '
-            'für deine Prüfer ab CHF 1490.<br><br>'
-            f'<a href="https://dmarc-compass.ch/services/finma-audit" style="color:#dc2626;'
-            'text-decoration:none;font-weight:600;">→ FINMA-Audit ansehen</a> &nbsp;·&nbsp; '
-            f'<a href="https://dmarc-compass.ch/services/dmarc" style="color:#dc2626;'
-            'text-decoration:none;font-weight:600;">→ DMARC-Implementation</a>'
-            '</div></td></tr></table>'
-        )
     return ""
 
 
@@ -433,37 +351,6 @@ def _industry_cta_plain(industry: str) -> str:
             "Unser Multi-Tenant DMARC-Analyzer verwaltet das DMARC-Setup deiner Endkunden "
             "zentral — eigene Subdomain, dein Branding. Reseller-Pakete ab CHF 199/Mo.\n"
             "→ https://dmarc-compass.ch/partner-werden\n"
-        )
-    elif industry == "healthcare":
-        return (
-            "\n\n⚕️ Healthcare-Sonderfall: HIN + DSG-Patientendaten\n"
-            "Praxen/Kliniken/Therapeut*innen haben besondere Anforderungen (HIN-Anschluss, "
-            "DSG, Verband-Vorgaben). Healthcare-IT-Audit ab CHF 690.\n"
-            "→ https://dmarc-compass.ch/services/healthcare-audit\n"
-        )
-    elif industry == "psychotherapie":
-        return (
-            "\n\n🧠 Psychotherapie-IT: PsyG + Anordnungsmodell + Berufsgeheimnis\n"
-            "Psychotherapeut·innen mit PsyG-Bewilligung haben besondere Anforderungen: "
-            "Schweigepflicht nach StGB 321, Anordnungsmodell-Korrespondenz, revDSG für "
-            "Therapie-Notizen, DSG-konforme Video-Sprechstunde. Komplett-IT-Beratung "
-            "ab CHF 690 (Audit) bis CHF 2490 (Komplett-Setup).\n"
-            "→ https://dmarc-compass.ch/services/psychotherapie-it\n"
-        )
-    elif industry == "therapie":
-        return (
-            "\n\n🌿 Komplementärmedizin: DSG + EMR/RME-tauglich\n"
-            "Naturheilpraxis/TCM/Osteopathie/Kinesiologie: Patientendaten sind besonders "
-            "schützenswert (revDSG Art. 5 lit. c, Bussgelder bis CHF 250'000). "
-            "Mini-Audit für Naturheil-Praxen ab CHF 590.\n"
-            "→ https://dmarc-compass.ch/services/therapie-audit\n"
-        )
-    elif industry == "finma":
-        return (
-            "\n\n🏛 FINMA-Aufsicht: Mail-Sicherheit als Compliance-Pflicht\n"
-            "FINMA-Rundschreiben 2023/1 + 2018/3 fordern Mail-Authentifizierung als Teil "
-            "der ICT-Sicherheit. FINMA-Compliance-Audit ab CHF 1490.\n"
-            "→ https://dmarc-compass.ch/services/finma-audit\n"
         )
     return ""
 
@@ -554,9 +441,9 @@ Mail-Sicherheit ist nicht jedermanns Priorität — ich versteh's. Wenn ihr es t
   DMARC Compass
   +41 77 950 31 52
   service@dmarc-compass.ch
-  https://dmarc-compass.ch/services/dmarc
+  https://dmarc-compass.ch/tool
 
-Falls du gerade nicht buchen aber meine Cheatsheets im Postfach haben willst:
+Falls du dich erst selbst einlesen willst, hier meine Anleitungen:
   https://dmarc-compass.ch/wissen
   https://dmarc-compass.ch/blog
 
@@ -763,7 +650,7 @@ def render_cold_mail_html(domain: str, score: dict, *, first_name: str = "",
 
   <p style="margin:0 0 14px 0;">{greeting}</p>
 
-  <p style="margin:0 0 14px 0;">ich habe mir kurz die <strong>Mail-Sicherheit</strong> und die <strong>Zustellbarkeit</strong> von <strong>{domain}</strong> angeschaut — beides hängt an den gleichen drei DNS-Records (SPF / DKIM / DMARC), und ich mache das regelmässig für Schweizer KMU.</p>
+  <p style="margin:0 0 14px 0;">ich habe mir kurz die <strong>Mail-Sicherheit</strong> und die <strong>Zustellbarkeit</strong> von <strong>{domain}</strong> angeschaut — beides hängt an den gleichen drei DNS-Records (SPF / DKIM / DMARC), und genau dafür habe ich DMARC Compass gebaut.</p>
 
   <p style="margin:0 0 22px 0;">{hook}</p>
 
@@ -795,7 +682,7 @@ def render_cold_mail_html(domain: str, score: dict, *, first_name: str = "",
 
   {cta_box}
 
-  <p style="margin:0 0 18px 0;color:#475569;font-size:13.5px;">Wir bauen sowas regelmässig für Schweizer KMU und MSPs: DMARC-Einführung ohne Mail-Ausfall, ab <strong>CHF 490</strong> als Audit, ab <strong>CHF 1990</strong> als Voll-Migration. Auch als White-Label für Agenturen.</p>
+  <p style="margin:0 0 18px 0;color:#475569;font-size:13.5px;">Mit <strong>DMARC Compass</strong> seht ihr laufend, wer in eurem Namen sendet und wann ihr DMARC sicher verschärfen könnt. Gratis für einzelne Domains, auch als White-Label für Agenturen.</p>
 
   <p style="margin:0 0 18px 0;">Liebe Grüsse aus dem Zürcher Unterland</p>
 

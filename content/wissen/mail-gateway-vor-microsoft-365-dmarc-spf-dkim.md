@@ -134,4 +134,4 @@ Der letzte Punkt verdient einen eigenen Artikel: [Ablösung des Mail-Gateways �
 
 → [Threat Policies in Microsoft 365 testen](/blog/threat-policies-microsoft-365-testen) — prüfen, ob der Filter nach dem Wechsel noch greift
 
-→ [Gateway-Wechsel begleiten lassen](/kontakt?topic=m365-threat) — Connector, Enhanced Filtering, ARC und DMARC in einem Durchgang
+→ [Threat-Test starten](/threattest) — prüfen, ob das neue Gateway richtig filtert

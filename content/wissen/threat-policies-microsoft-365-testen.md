@@ -100,4 +100,4 @@ Teststrings prüfen Konfiguration, nicht Erkennungsqualität. Ob unbekannte Malw
 
 → [Mail-Tester](/mailtest) — die Gegenrichtung: wie sehen Empfänger *deine* Mails?
 
-→ [M365 Threat-Hardening](/services/m365) — Policies auf Strict-Niveau, dokumentiert und getestet
+→ [Threat-Test starten](/threattest) — harmlose Testmails an dein Postfach, vorher und nachher vergleichen

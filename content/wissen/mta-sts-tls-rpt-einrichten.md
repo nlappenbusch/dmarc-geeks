@@ -157,4 +157,4 @@ DANE (TLSA-Records) erreicht ein ähnliches Ziel, setzt aber durchgehend DNSSEC 
 
 → [Mail-Gateway vor Microsoft 365](/blog/mail-gateway-vor-microsoft-365-dmarc-spf-dkim) — was sich beim MX-Wechsel sonst noch ändert
 
-→ [MTA-STS und TLS-RPT einrichten lassen](/kontakt?topic=general) — Setup, Policy-Hosting und Validierung
+→ [Domain-Check](/check) — prüft MTA-STS und TLS-RPT zusammen mit SPF, DKIM und DMARC

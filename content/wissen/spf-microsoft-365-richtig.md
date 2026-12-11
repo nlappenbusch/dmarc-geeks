@@ -69,4 +69,4 @@ Für DMARC-Compliance ist beides ok — DMARC bewertet das Alignment, nicht den 
 
 → [Sieh wie dein SPF aktuell aussieht](/check) — kostenlos, in 5 Sekunden Lookup-Counter inkl.
 
-→ Wenn der Counter über 8 steht: [Audit-Buchung CHF 490](/kontakt?topic=audit) — wir machen Inventur deiner Sender und liefern einen Flatten- oder Subdomain-Split-Plan.
+→ Wenn der Counter über 8 steht: [SPF-Generator](/spf-generator) — zählt die Lookups mit und hilft dir, den Record zu verschlanken

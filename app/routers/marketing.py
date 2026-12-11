@@ -74,29 +74,16 @@ def demo_signin(request: Request, db: Session = Depends(get_db)):
 # Vordefinierte Topics (URL: /kontakt?topic=demo) -- erlauben pre-fill von der
 # CTA-Stelle. Default = "Anfrage" wenn nicht angegeben.
 _TOPIC_LABELS = {
+    # Nur Software-Themen. Alte Slugs (audit, foundation, bimi ...) fallen
+    # automatisch auf "general" zurueck.
     "demo": "Persönliche Demo",
-    "dmarc": "DMARC-Einrichtung",
-    "dmarc-quickstart": "DMARC Quickstart",
-    "dmarc-reise": "Vollständige DMARC-Reise",
-    "spf-dkim": "SPF/DKIM-Audit",
-    "m365": "Microsoft 365 Hardening",
-    "m365-threat": "M365 Threat-Hardening",
-    "seppmail": "SEPPmail",
-    "hin": "HIN-Einrichtung",
-    "hin-stack": "Gesundheits-Stack komplett",
-    "bimi": "BIMI Setup (CMC)",
-    "bimi-vmc": "BIMI Setup mit VMC (Verified-Tick)",
     "agency": "Agency-Plan",
     "reseller": "Reseller-Plan",
     "enterprise": "Enterprise-Plan",
     "reseller-pilot": "MSP-Whitelabel-Pilot",
     "msp-enterprise": "MSP-Enterprise / Self-Hosting (Quote)",
-    "audit": "Mail-Health-Audit (CHF 490)",
-    "foundation": "Mail-Security Foundation (CHF 1'990)",
-    "pro": "Mail-Security Pro+ mit BIMI",
-    "starter": "Mail-Health-Audit",  # alter Slug -> Audit (Rueckwaerts-Kompat)
+    "support": "Support zum Tool",
     "dpa": "AVV / DPA / Auftragsverarbeitung",
-    "mail-check": "Mail-Health-Check Erstgespräch",
     "general": "Anfrage",
 }
 
@@ -469,62 +456,21 @@ def compliance(request: Request):
     return render(request, "compliance.html", user=None, tenant=None, active=None)
 
 
+# Die frueheren Dienstleistungsseiten gibt es nicht mehr: DMARC Compass ist ein
+# reines Software-Produkt. Alte Links leiten dauerhaft auf passende Seiten um.
+_SERVICES_REDIRECTS = {
+    "": "/tool",
+    "dmarc": "/tool",
+    "bimi": "/bimi-generator",
+    "m365": "/threattest",
+    "finma-audit": "/compliance",
+}
+
+
 @router.get("/services")
-def services(request: Request):
-    return render(request, "services.html", user=None, tenant=None, active=None)
-
-
-@router.get("/services/dmarc")
-def services_dmarc(request: Request):
-    return render(request, "services/dmarc.html", user=None, tenant=None, active=None)
-
-
-@router.get("/services/m365")
-def services_m365(request: Request):
-    return render(request, "services/m365.html", user=None, tenant=None, active=None)
-
-
-@router.get("/services/seppmail")
-def services_seppmail(request: Request):
-    return render(request, "services/seppmail.html", user=None, tenant=None, active=None)
-
-
-@router.get("/services/hin")
-def services_hin(request: Request):
-    return render(request, "services/hin.html", user=None, tenant=None, active=None)
-
-
-@router.get("/services/bimi")
-def services_bimi(request: Request):
-    return render(request, "services/bimi.html", user=None, tenant=None, active=None)
-
-
-@router.get("/services/healthcare-audit")
-def services_healthcare_audit(request: Request):
-    """IT-Compliance-Audit fuer Praxen, Psychotherapeut*innen, Zahnaerzte, Kliniken."""
-    return render(request, "services/healthcare_audit.html",
-                   user=None, tenant=None, active=None)
-
-
-@router.get("/services/therapie-audit")
-def services_therapie_audit(request: Request):
-    """IT-Compliance-Audit fuer Naturheilpraxis, Komplementaermedizin, EMR/RME-Therapeut*innen."""
-    return render(request, "services/therapie_audit.html",
-                   user=None, tenant=None, active=None)
-
-
-@router.get("/services/psychotherapie-it")
-def services_psychotherapie_it(request: Request):
-    """Komplette IT-Beratung fuer Psychotherapeut*innen (PsyG, FSP/ASP/SBAP/SVNP)."""
-    return render(request, "services/psychotherapie_it.html",
-                   user=None, tenant=None, active=None)
-
-
-@router.get("/services/finma-audit")
-def services_finma_audit(request: Request):
-    """FINMA-Compliance-Audit fuer Banken, Versicherungen, Vermoegensverwalter."""
-    return render(request, "services/finma_audit.html",
-                   user=None, tenant=None, active=None)
+@router.get("/services/{slug}")
+def services_redirect(slug: str = ""):
+    return RedirectResponse(_SERVICES_REDIRECTS.get(slug, "/"), status_code=301)
 
 
 @router.get("/partner-werden")

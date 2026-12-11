@@ -102,4 +102,4 @@ Ein Hinweis zum Standard: DMARC ist 2026 mit RFC 9989 neu gefasst worden und ers
 
 → [Mail-Gateway vor Microsoft 365](/blog/mail-gateway-vor-microsoft-365-dmarc-spf-dkim) — Enhanced Filtering, ARC und DKIM beim MX-Wechsel
 
-→ [Gateway-Wechsel mit DMARC-Monitoring begleiten lassen](/kontakt?topic=dmarc-reise) — von der Inventur bis `p=reject`
+→ [DMARC-Monitoring gratis starten](/signup) — jede Quelle sehen, die in deinem Namen sendet

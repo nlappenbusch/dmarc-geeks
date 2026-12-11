@@ -96,6 +96,5 @@ Das ist absolut OK. Viele Firmen bleiben dauerhaft auf `p=quarantine` — der pr
 
 → [Pass-Rate jetzt checken](/check) deiner Domain (kostenlos)
 
-→ [Mail-Security Foundation Paket](/kontakt?topic=foundation) — wir nehmen dich von `p=none` bis `p=quarantine` mit Monitoring (CHF 1'990)
+→ [DMARC-Reports gratis auswerten](/signup) — der Smart-Advisor zeigt dir, wann der nächste Schritt sicher ist
 
-→ [Pro+ Paket](/kontakt?topic=pro) — inkl. Reise bis `p=reject` und BIMI (CHF 4'990)

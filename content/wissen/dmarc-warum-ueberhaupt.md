@@ -33,10 +33,10 @@ Punkt 1–3 sind DNS-Einstellungen. Punkt 4 ist ein Tool (oder ein Dienstleister
 
 ## Wer macht das?
 
-Entweder dein IT-Verantwortlicher (mit ~1 Woche Einarbeitung) oder ein Dienstleister wie wir. Wir bieten das als [Mail-Health-Audit (CHF 490)](/kontakt?topic=audit) an — du weisst danach genau, wo du stehst, und kannst entscheiden was als nächstes passiert.
+Entweder dein IT-Verantwortlicher (mit ~1 Woche Einarbeitung) oder ein IT-Dienstleister. Der [Mail-Health-Check](/check) zeigt dir in Sekunden, wo du stehst.
 
 ## Was als nächstes?
 
 → [Mail-Health-Check kostenlos für deine Domain](/check) — siehst in 5 Sekunden ob du DMARC schon hast und wie sauber es konfiguriert ist.
 
-→ [Mail-Health-Audit buchen (CHF 490)](/kontakt?topic=audit) — wir machen einen vollständigen Befund deines Setups in 1 Tag und liefern dir eine konkrete Roadmap.
+→ [Mail-Health-Check starten](/check) — gratis, ohne Anmeldung

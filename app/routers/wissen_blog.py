@@ -55,12 +55,6 @@ def wissen_detail(slug: str, request: Request):
 # Statische Marketing-URLs die in der Sitemap erscheinen sollen
 _STATIC_URLS = [
     ("/", "weekly", 1.0),
-    ("/services", "monthly", 0.9),
-    ("/services/dmarc", "monthly", 0.85),
-    ("/services/bimi", "monthly", 0.85),
-    ("/services/m365", "monthly", 0.8),
-    ("/services/seppmail", "monthly", 0.7),
-    ("/services/hin", "monthly", 0.7),
     ("/blog", "weekly", 0.85),
     ("/wissen", "monthly", 0.85),
     ("/sender", "monthly", 0.85),
@@ -68,10 +62,6 @@ _STATIC_URLS = [
     ("/snapshot", "monthly", 0.9),
     ("/partner-werden", "monthly", 0.8),
     ("/mail-test", "weekly", 0.9),
-    ("/services/healthcare-audit", "monthly", 0.85),
-    ("/services/therapie-audit", "monthly", 0.85),
-    ("/services/psychotherapie-it", "monthly", 0.9),
-    ("/services/finma-audit", "monthly", 0.85),
     ("/embed/mailtest/code", "monthly", 0.6),
     ("/demo", "weekly", 0.7),
     ("/vergleich", "monthly", 0.85),

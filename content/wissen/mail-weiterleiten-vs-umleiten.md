@@ -1277,4 +1277,4 @@ function quizAnswer(btn, num, correct) {
 
 → [Wozu eigentlich DMARC?](/blog/dmarc-warum-ueberhaupt) — der Geschäftsführer-Einstieg ohne Tech-Jargon.
 
-→ Du betreibst einen Mailserver und brauchst SRS/ARC-Setup? [Schreib uns](/kontakt?topic=audit) — wir machen das als Festpreis-Audit.
+→ Du betreibst einen Mailserver und brauchst SRS/ARC-Setup? Im [Mail-Tester](/mailtest) siehst du, ob SPF, DKIM und ARC nach der Weiterleitung noch passen.

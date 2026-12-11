@@ -56,22 +56,8 @@
         <a href="/vergleich"><strong>🔬 Tool-Vergleich</strong><span>DMARC Compass vs DMARCian, etc.</span></a>
       </div>
     </div>
-    <div class="mkt-nav-group" tabindex="0">
-      <a class="mkt-nav-trigger" href="/services">Services ▾</a>
-      <div class="mkt-nav-flyout">
-        <a href="/services"><strong>Alle Services</strong><span>Übersicht</span></a>
-        <a href="/services/dmarc"><strong>📨 DMARC, SPF, DKIM</strong><span>Mail-Authentifizierung</span></a>
-        <a href="/services/bimi"><strong>🎨 BIMI + VMC</strong><span>Logo neben jeder Mail</span></a>
-        <a href="/services/m365"><strong>🛡 M365 Threat-Hardening</strong><span>EOP &amp; Defender</span></a>
-        <a href="/services/seppmail"><strong>🔐 SEPPmail</strong><span>CH-Encryption</span></a>
-        <a href="/services/hin"><strong>⚕️ HIN</strong><span>CH-Gesundheitssektor</span></a>
-        <a href="/services/healthcare-audit"><strong>🏥 Healthcare-Audit</strong><span>Zahnaerzte · Aerzte · Kliniken</span></a>
-        <a href="/services/therapie-audit"><strong>🌿 KomplMed-Audit</strong><span>Naturheilpraxis · EMR/RME</span></a>
-        <a href="/services/psychotherapie-it"><strong>🧠 Psychotherapie-IT</strong><span>PsyG · FSP/ASP · Komplett-Begleitung</span></a>
-        <a href="/services/finma-audit"><strong>🏛 FINMA-Audit</strong><span>Banken · Vermögensverwalter</span></a>
-        <a href="/partner-werden"><strong>🤝 Partner werden</strong><span>Reseller &amp; Affiliate</span></a>
-      </div>
-    </div>
+    <a href="/#preise">Preise</a>
+    <a href="/partner-werden">Partner</a>
     <a href="/compliance">Compliance</a>
   </nav>
   <div class="mkt-nav-cta">
@@ -164,8 +150,8 @@
         </ul>
         {% if score.grade not in ('A',) %}
         <div class="score-cta">
-          <a href="/services/dmarc" class="btn btn-on-dark">→ DMARC-Service</a>
-          <a href="/kontakt?topic=mail-check" class="btn btn-on-dark">Erstgespräch buchen</a>
+          <a href="/signup" class="btn btn-on-dark">→ DMARC-Reports gratis überwachen</a>
+          <a href="/wissen" class="btn btn-on-dark">Anleitungen im Wissen</a>
         </div>
         {% endif %}
       </div>
@@ -440,49 +426,18 @@
         <p>Du bist im obersten Perzentil. Wenn du das gleichzeitig für viele Domains überwachen willst — der Aggregator macht's automatisch.</p>
         <div class="cta-buttons">
           <a href="/signup" class="btn-primary big">DMARC Compass starten</a>
-          <a href="/services" class="btn big">Services ansehen</a>
+          <a href="/demo" class="btn big">Live-Demo ansehen</a>
         </div>
       {% else %}
-        <h2>Brauchst du Hilfe beim Aufräumen?</h2>
-        <p>Wir machen genau das: DMARC, SPF, DKIM, Mailcow, M365-EOP — Festpreis-Pakete oder als Workshop. Erstgespräch ist gratis.</p>
+        <h2>So räumst du auf.</h2>
+        <p>DMARC Compass sammelt deine DMARC-Reports, zeigt jede Quelle, die in deinem Namen sendet, und sagt dir, wann die nächste Policy-Stufe sicher ist.</p>
         <div class="cta-buttons">
-          <a href="/services/dmarc" class="btn-primary big">→ DMARC-Service ab CHF 690</a>
-          <a href="/kontakt?topic=mail-check" class="btn big">Erstgespräch buchen</a>
-          <a href="/signup" class="btn big">DMARC-Tool gratis starten</a>
+          <a href="/signup" class="btn-primary big">DMARC-Tool gratis starten</a>
+          <a href="/wissen" class="btn big">Anleitungen im Wissen</a>
         </div>
       {% endif %}
     </div>
 
-    <!-- Service-Suggestions -->
-    <div class="container-mkt svc-related" style="padding: 0;">
-      <h2 style="font-size: 18px; margin-top: 24px;">Passende Services</h2>
-      <div class="svc-related-grid">
-        <a href="/services/dmarc" class="svc-related-card">
-          <div class="svc-related-card-head">
-            <div class="svc-related-ico" style="--c:#2563eb;">📨</div>
-            <h3>DMARC, SPF &amp; DKIM</h3>
-          </div>
-          <p>Genau das, was dieser Check abdeckt — sauber implementiert. 6-12 Wochen Begleitung. Festpreise ab CHF 690.</p>
-          <span class="svc-related-card-arrow">DETAILS →</span>
-        </a>
-        <a href="/services/m365" class="svc-related-card">
-          <div class="svc-related-card-head">
-            <div class="svc-related-ico" style="--c:#0078d4;">M</div>
-            <h3>M365 Threat-Hardening</h3>
-          </div>
-          <p>{% if result.mx and 'microsoft' in (result.mx.provider or '')|lower %}Du nutzt M365 — wir bringen EOP / Defender auf Strict-Preset-Niveau.{% else %}Wenn du M365 nutzt: EOP &amp; Defender auf Strict-Preset-Niveau hardenen.{% endif %} Festpreis CHF 1'990.</p>
-          <span class="svc-related-card-arrow">DETAILS →</span>
-        </a>
-        <a href="/services/seppmail" class="svc-related-card">
-          <div class="svc-related-card-head">
-            <div class="svc-related-ico" style="--c:#dc2626;">🔐</div>
-            <h3>SeppMail Mail-Encryption</h3>
-          </div>
-          <p>Falls du in einer regulierten Branche bist (Banking, Recht, Behörden, Health): Schweizer Mail-Verschlüsselung auf Bank-Niveau.</p>
-          <span class="svc-related-card-arrow">DETAILS →</span>
-        </a>
-      </div>
-    </div>
 
   </div>
 </section>
