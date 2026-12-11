@@ -10,7 +10,7 @@
   <meta property="og:site_name" content="DMARC Compass">
   <meta property="og:title" content="{{ article.title }}">
   <meta property="og:description" content="{{ article.description }}">
-  <meta property="og:url" content="https://dmarc-compass.ch/wissen/{{ article.slug }}">
+  <meta property="og:url" content="https://dmarc-compass.ch/blog/{{ article.slug }}">
   <meta property="og:image" content="https://dmarc-compass.ch{{ article.cover or '/static/og-image.png' }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="{{ article.title }}">
   <meta name="twitter:description" content="{{ article.description }}">
   <meta name="twitter:image" content="https://dmarc-compass.ch{{ article.cover or '/static/og-image.png' }}">
-  <link rel="canonical" href="https://dmarc-compass.ch/wissen/{{ article.slug }}">
+  <link rel="canonical" href="https://dmarc-compass.ch/blog/{{ article.slug }}">
   <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -241,7 +241,7 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://dmarc-compass.ch/wissen/{{ article.slug }}"
+    "@id": "https://dmarc-compass.ch/blog/{{ article.slug }}"
   },
   "keywords": {{ article.tags|tojson }}
 }
