@@ -419,7 +419,7 @@ _DB: list[Sender] = [
         spf_guide="HIN als Sender ist meist über eigenes SMTP-Routing eingebunden, nicht über SPF inkludiert.",
         dkim_guide="HIN signiert mit deinem DKIM wenn das HIN-Gateway entsprechend konfiguriert ist.",
         public_url="https://www.hin.ch",
-        notes="Pflicht-Infrastruktur für FMH-konforme Kommunikation. Wir machen das Setup.",
+        notes="Pflicht-Infrastruktur für FMH-konforme Kommunikation. SPF und DKIM gemäss Anleitung von HIN einrichten.",
         ptr_patterns=[r"\.hin\.ch$"],
     ),
 ]
