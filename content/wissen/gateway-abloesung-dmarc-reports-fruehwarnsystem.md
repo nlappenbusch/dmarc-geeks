@@ -50,7 +50,7 @@ Bevor sich irgendetwas ändert, brauchst du eine Baseline.
 3. **Relay-Nutzer identifizieren.** Die DMARC-Reports zeigen dir nur das Gateway als Quelle, nicht, wer *dahinter* sendet. Dafür brauchst du die Logs des alten Gateways: Welche internen IPs liefern per SMTP ein? Diese Liste ist dein Umstellungs-Backlog.
 4. **Policy einfrieren.** Wenn du gerade auf dem Weg von `p=none` zu `p=reject` bist: Pause. Eine Änderung nach der anderen.
 
-In DMARC Geeks hilft dir dabei die Quellen-Ansicht: Absender werden anhand von Reverse-DNS bekannten Anbietern zugeordnet (Microsoft 365, Google, Newsletter-Tools, …). Legitime eigene Server kannst du in die IP-Allowlist eintragen, damit sie im Rauschen nicht untergehen.
+In DMARC Compass hilft dir dabei die Quellen-Ansicht: Absender werden anhand von Reverse-DNS bekannten Anbietern zugeordnet (Microsoft 365, Google, Newsletter-Tools, …). Legitime eigene Server kannst du in die IP-Allowlist eintragen, damit sie im Rauschen nicht untergehen.
 
 ## Phase 2: Während des Cutovers — parallel statt hart
 
@@ -73,7 +73,7 @@ Jetzt arbeiten die Reports für dich. Worauf du achtest:
 - **Neues Gateway mit DKIM-Fail** → das Gateway verändert Mails nach der Microsoft-Signatur (Disclaimer, Banner) und signiert nicht selbst mit deiner Domain.
 - **Alte Gateway-IPs tauchen weiter auf** → irgendetwas sendet noch über die alte Infrastruktur. Nicht abschalten, bevor das geklärt ist.
 
-DMARC Geeks verschickt einen **Spike-Alarm**, wenn die Fehlerquote einer Domain in den letzten 24 Stunden deutlich über der der Vorwoche liegt. Standardmässig bei einem Anstieg um 10 Prozentpunkte und erst ab 100 Nachrichten pro Zeitraum, damit kleine Domains keinen Fehlalarm auslösen. Schwelle und Mindestvolumen sind pro Mandant einstellbar. In der Woche nach einem Cutover ist genau dieser Alarm Gold wert.
+DMARC Compass verschickt einen **Spike-Alarm**, wenn die Fehlerquote einer Domain in den letzten 24 Stunden deutlich über der der Vorwoche liegt. Standardmässig bei einem Anstieg um 10 Prozentpunkte und erst ab 100 Nachrichten pro Zeitraum, damit kleine Domains keinen Fehlalarm auslösen. Schwelle und Mindestvolumen sind pro Mandant einstellbar. In der Woche nach einem Cutover ist genau dieser Alarm Gold wert.
 
 ## Erst danach: p=quarantine und p=reject
 

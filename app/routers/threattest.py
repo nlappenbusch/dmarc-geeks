@@ -205,9 +205,9 @@ async def request_code(request: Request, db: Session = Depends(get_db)):
     db.commit()
 
     # EINZIGE Mail an eine unverifizierte Adresse: der Bestaetigungs-Code.
-    base = (s.base_url or "https://dmarc-geeks.ch").rstrip("/")
+    base = (s.base_url or "https://dmarc-compass.ch").rstrip("/")
     verify_url = f"{base}/threattest/{token}/verify?code={code}"
-    subject = f"DMARC-Geeks Threat-Test — Bestaetigungscode {code}"
+    subject = f"DMARC-Compass Threat-Test — Bestaetigungscode {code}"
     text = (
         "Hallo,\n\n"
         "jemand (hoffentlich du) moechte einen M365-Threat-Policy-Test an dieses\n"
@@ -217,7 +217,7 @@ async def request_code(request: Request, db: Session = Depends(get_db)):
         f"Der Code gilt {CODE_TTL_MIN} Minuten. Erst NACH der Bestaetigung gehen die\n"
         "eigentlichen Test-Mails raus (harmlose EICAR/GTUBE-Teststrings, kein Schadcode).\n\n"
         "Wenn du das nicht warst: ignoriere diese Mail einfach, dann passiert nichts.\n\n"
-        "— DMARC Geeks\n"
+        "— DMARC Compass\n"
     )
     html = f"""\
 <div style="font-family:-apple-system,Segoe UI,Inter,Helvetica,sans-serif;max-width:480px;margin:0 auto;color:#0f172a;">
@@ -231,7 +231,7 @@ async def request_code(request: Request, db: Session = Depends(get_db)):
     <a href="{verify_url}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:13px 30px;border-radius:8px;font-weight:700;font-size:15px;">&#10003; Bestätigen &amp; Test starten</a>
   </p>
   <p style="color:#64748b;font-size:13px;line-height:1.5;">Der Code gilt {CODE_TTL_MIN} Minuten. Erst nach der Bestätigung gehen die Test-Mails raus (harmlose EICAR/GTUBE-Teststrings, kein echter Schadcode). Nicht du? Ignorier diese Mail einfach — dann passiert nichts.</p>
-  <p style="color:#94a3b8;font-size:12px;">DMARC Geeks &middot; dmarc-geeks.ch</p>
+  <p style="color:#94a3b8;font-size:12px;">DMARC Compass &middot; dmarc-compass.ch</p>
 </div>"""
     sent = mail_mod.send_mail(to=recipient, subject=subject, text=text, html=html)
     if not sent:

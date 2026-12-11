@@ -181,7 +181,7 @@ async def contact_submit(request: Request, db: Session = Depends(get_db)):
 
     op_subject = f"[Anfrage: {_topic_label(topic)}] {name}"
     op_text = (
-        f"Neue Anfrage ueber dmarc-geeks.ch\n\n"
+        f"Neue Anfrage ueber dmarc-compass.ch\n\n"
         f"Thema:    {_topic_label(topic)} ({topic})\n"
         f"Name:     {name}\n"
         f"E-Mail:   {email}\n"
@@ -192,7 +192,7 @@ async def contact_submit(request: Request, db: Session = Depends(get_db)):
         f"Antworten an diese Mail gehen direkt an: {email}\n"
     )
     op_html = (
-        f"<h2 style='margin:0 0 14px 0'>Neue Anfrage ueber dmarc-geeks.ch</h2>"
+        f"<h2 style='margin:0 0 14px 0'>Neue Anfrage ueber dmarc-compass.ch</h2>"
         f"<p style='margin:0 0 14px 0'><strong>Thema:</strong> {_topic_label(topic)} "
         f"<code>({topic})</code></p>"
         f"<table style='border-collapse:collapse;font:14px sans-serif'>"
@@ -366,7 +366,7 @@ def notify_domain_check(request: Request, tool: str, domain: str) -> None:
             f"  User-Agent:  {ua_raw}\n"
             f"  Host:        {host_hdr}\n"
             f"  Direct IP:   {ip}{' (=XFF)' if ip == real_ip else ' (Reverse-Proxy)'}\n\n"
-            f"-> Resultat oeffnen: https://dmarc-geeks.ch/check?domain={domain}\n"
+            f"-> Resultat oeffnen: https://dmarc-compass.ch/check?domain={domain}\n"
             f"-> WHOIS:           https://www.whois.com/whois/{domain}\n"
             f"-> IP-Lookup:       https://www.abuseipdb.com/check/{real_ip}\n"
         )
@@ -378,7 +378,7 @@ def notify_domain_check(request: Request, tool: str, domain: str) -> None:
             f"color:white;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;"
             f"letter-spacing:.04em;text-transform:uppercase'>Lead-Signal</div></td></tr>"
             f"<tr><td style='padding:0 0 16px 0'><h2 style='margin:0;font-size:20px'>"
-            f"<a href='https://dmarc-geeks.ch/check?domain={domain}' "
+            f"<a href='https://dmarc-compass.ch/check?domain={domain}' "
             f"style='color:#2563eb;text-decoration:none'>{domain}</a> "
             f"im <code style='background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:13px'>"
             f"{tool}</code> geprueft</h2>"
@@ -402,7 +402,7 @@ def notify_domain_check(request: Request, tool: str, domain: str) -> None:
             f"<td style='padding:6px 0;font-family:monospace'>{ts_iso}</td></tr>"
             f"</table></td></tr>"
             f"<tr><td style='padding:18px 0 6px 0'>"
-            f"<a href='https://dmarc-geeks.ch/check?domain={domain}' "
+            f"<a href='https://dmarc-compass.ch/check?domain={domain}' "
             f"style='display:inline-block;background:#2563eb;color:white;padding:10px 18px;"
             f"border-radius:8px;text-decoration:none;font-weight:600;margin-right:8px'>"
             f"-> Resultat ansehen</a>"
@@ -449,7 +449,7 @@ def root(request: Request):
 @router.get("/mail-test")
 def mail_test_landing(request: Request):
     """Mail-Tester-fokussierte Landingpage mit SEO-Content. Erreichbar via
-    dmarc-geeks.ch/mail-test ODER als / wenn unter mail-test.ch."""
+    dmarc-compass.ch/mail-test ODER als / wenn unter mail-test.ch."""
     return render(request, "mail_test_landing.html",
                    user=None, tenant=None, active=None)
 
@@ -662,13 +662,13 @@ def glossar_alias(request: Request):
 
 @router.get("/tool")
 def tool_landing(request: Request):
-    """Produkt-Landing-Page fuer das DMARC-Geeks-Tool selbst."""
+    """Produkt-Landing-Page fuer das DMARC-Compass-Tool selbst."""
     return render(request, "tool_landing.html", user=None, tenant=None, active="tool")
 
 
 @router.get("/vergleich")
 def vergleich(request: Request):
-    """DMARC-Tool-Vergleich: DMARC Geeks vs DMARCian vs EasyDMARC vs Valimail.
+    """DMARC-Tool-Vergleich: DMARC Compass vs DMARCian vs EasyDMARC vs Valimail.
     SEO-Gold weil viele 'DMARCian alternative' suchen.
     """
     return render(request, "vergleich.html", user=None, tenant=None, active=None)

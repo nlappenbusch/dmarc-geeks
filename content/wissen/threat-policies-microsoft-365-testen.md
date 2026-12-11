@@ -71,9 +71,9 @@ Der Spoof-Test zeigt, ob Microsoft die DMARC-Policy einer Absenderdomain respekt
 
 **Mit Gateway vor Microsoft 365** gilt: Diese Einstellung wirkt nur, wenn Enhanced Filtering for Connectors auf dem Gateway-Connector aktiv ist. Mehr dazu in [Mail-Gateway vor Microsoft 365](/blog/mail-gateway-vor-microsoft-365-dmarc-spf-dkim).
 
-## Der Threat-Test von DMARC Geeks
+## Der Threat-Test von DMARC Compass
 
-Die Matrix oben musst du nicht von Hand bauen. Unter [dmarc-geeks.ch/threattest](/threattest) verschickt unser Threat-Test genau diese Fälle an ein Postfach deiner Wahl:
+Die Matrix oben musst du nicht von Hand bauen. Unter [dmarc-compass.ch/threattest](/threattest) verschickt unser Threat-Test genau diese Fälle an ein Postfach deiner Wahl:
 
 - **Fälle auswählen**, Zielpostfach eintragen. Spoof- und Impersonation-Fall sind optional und brauchen eine Absenderadresse bzw. einen Anzeigenamen.
 - **Bestätigungscode:** Bevor ein einziger Testfall rausgeht, bekommt das Zielpostfach einen Code (30 Minuten gültig). Erst nach der Bestätigung startet der Versand. So kann niemand fremde Postfächer beschiessen.

@@ -34,10 +34,10 @@ import httpx
 
 log = logging.getLogger(__name__)
 
-# Wir geben uns als "DMARCGeeksContactBot" zu erkennen -- transparent, falls
+# Wir geben uns als "DMARCCompassContactBot" zu erkennen -- transparent, falls
 # jemand das im Server-Log sieht weiss er Bescheid und kann ggfs. robots.txt
 # anpassen.
-USER_AGENT = "DMARCGeeksContactBot/1.0 (+https://dmarc-geeks.ch/contact-bot)"
+USER_AGENT = "DMARCCompassContactBot/1.0 (+https://dmarc-compass.ch/contact-bot)"
 
 # Pages die wir auf jeder Domain probieren — sortiert nach Wahrscheinlichkeit
 # dass dort echte Kontakt-Infos stehen.

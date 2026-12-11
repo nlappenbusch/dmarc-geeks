@@ -111,8 +111,8 @@ def _UNUSED_render_snapshot_html(domain: str, result: dict, score: dict) -> str:
 </style></head><body>
 <div class="page">
   <div class="head">
-    <div class="brand">DMARC<span>Geeks</span></div>
-    <div class="meta"><strong>Mail-Sicherheits-Snapshot</strong>Erstellt: {ts}<br>dmarc-geeks.ch</div>
+    <div class="brand">DMARC<span>Compass</span></div>
+    <div class="meta"><strong>Mail-Sicherheits-Snapshot</strong>Erstellt: {ts}<br>dmarc-compass.ch</div>
   </div>
   <h1>Domain: <code>{domain}</code></h1>
   <div style="color:var(--muted);font-size:13px;margin:0 0 12px 0">DNS-basierter Mail-Security-Check &middot; 7 Checks</div>
@@ -134,8 +134,8 @@ def _UNUSED_render_snapshot_html(domain: str, result: dict, score: dict) -> str:
   {_detail("mta_sts")}{_detail("tls_rpt")}{_detail("bimi")}
 
   <div class="foot">
-    <span>Erstellt von dmarc-geeks.ch · Mail-Security-Audit · Schweiz</span>
-    <span>Kontakt: <a href="https://dmarc-geeks.ch/kontakt">dmarc-geeks.ch/kontakt</a></span>
+    <span>Erstellt von dmarc-compass.ch · Mail-Security-Audit · Schweiz</span>
+    <span>Kontakt: <a href="https://dmarc-compass.ch/kontakt">dmarc-compass.ch/kontakt</a></span>
   </div>
 </div></body></html>"""
 
@@ -162,8 +162,8 @@ Voll-Migration. Auch als White-Label fuer Agenturen.
 
 Beste Gruesse
 Nils Lappenbusch
-DMARC Geeks
-https://dmarc-geeks.ch
+DMARC Compass
+https://dmarc-compass.ch
 
 --
 P.S.: Falls du das schon auf dem Schirm hast, gerne ignorieren -

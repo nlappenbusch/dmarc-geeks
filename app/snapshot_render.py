@@ -10,10 +10,10 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 
-# Inline-Logo (DMARC Geeks Brille+Envelope, blau-violetter Gradient).
+# Inline-Logo (DMARC Compass Brille+Envelope, blau-violetter Gradient).
 # Wird in standalone-HTML-Snapshots eingebettet damit sie ohne Internet-Zugriff
 # komplett darstellbar sind (kein <img src="/static/logo.svg"> noetig).
-_LOGO_SVG = """<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DMARC Geeks" width="34" height="34"><defs><linearGradient id="dgGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="40" height="40" rx="9" fill="url(#dgGrad)"/><path d="M10 17 L10 28 Q10 30 12 30 L28 30 Q30 30 30 28 L30 17 L20 23 Z" fill="#fff"/><circle cx="15" cy="13" r="3" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="25" cy="13" r="3" fill="none" stroke="#fff" stroke-width="1.6"/><line x1="18" y1="13" x2="22" y2="13" stroke="#fff" stroke-width="1.6"/></svg>"""
+_LOGO_SVG = """<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DMARC Compass" width="34" height="34"><defs><linearGradient id="dgGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="40" height="40" rx="9" fill="url(#dgGrad)"/><path d="M10 17 L10 28 Q10 30 12 30 L28 30 Q30 30 30 28 L30 17 L20 23 Z" fill="#fff"/><circle cx="20" cy="10.5" r="5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M22.9 7.6 L21 11.6 L17.1 13.4 L19 9.4 Z" fill="#fff"/></svg>"""
 
 
 def grade_color(grade: str) -> str:
@@ -100,8 +100,8 @@ def render_snapshot_html(domain: str, result: dict, score: dict) -> str:
 </style></head><body>
 <div class="page">
   <div class="head">
-    <div class="brand">{_LOGO_SVG}<span class="brand-name">DMARC<span>Geeks</span></span></div>
-    <div class="meta"><strong>Mail-Sicherheits-Snapshot</strong>Erstellt: {ts}<br>dmarc-geeks.ch</div>
+    <div class="brand">{_LOGO_SVG}<span class="brand-name">DMARC<span>Compass</span></span></div>
+    <div class="meta"><strong>Mail-Sicherheits-Snapshot</strong>Erstellt: {ts}<br>dmarc-compass.ch</div>
   </div>
   <h1>Domain: <code>{domain}</code></h1>
   <div style="color:var(--muted);font-size:13px;margin:0 0 12px 0">DNS-basierter Mail-Security-Check &middot; 7 Checks</div>
@@ -123,8 +123,8 @@ def render_snapshot_html(domain: str, result: dict, score: dict) -> str:
   {_detail("mta_sts")}{_detail("tls_rpt")}{_detail("bimi")}
 
   <div class="foot">
-    <span>Erstellt von dmarc-geeks.ch · Mail-Security-Audit · Schweiz</span>
-    <span>Kontakt: <a href="https://dmarc-geeks.ch/kontakt">dmarc-geeks.ch/kontakt</a></span>
+    <span>Erstellt von dmarc-compass.ch · Mail-Security-Audit · Schweiz</span>
+    <span>Kontakt: <a href="https://dmarc-compass.ch/kontakt">dmarc-compass.ch/kontakt</a></span>
   </div>
 </div></body></html>"""
 
@@ -158,7 +158,7 @@ Wir bauen sowas regelmässig für Schweizer KMU und MSPs: DMARC-Einführung ohne
 
 Liebe Grüsse aus dem Zürcher Unterland
 Nils Lappenbusch
-DMARC Geeks · https://dmarc-geeks.ch
+DMARC Compass · https://dmarc-compass.ch
 +41 77 950 31 52 · nils@dmarc-geeks.ch
 
 --
@@ -335,9 +335,9 @@ def _industry_cta_html(industry: str, brand_color: str = "#2563eb") -> str:
             'deiner Endkunden zentral — eigene Subdomain, dein Branding, deine Mandantenverwaltung. '
             'Du kassierst Marge, wir liefern Tech + 2nd-Level-Support. '
             '<strong>Reseller-Pakete ab CHF 199/Mo</strong> für 10 Tenants.<br><br>'
-            f'<a href="https://dmarc-geeks.ch/partner-werden" style="color:{brand_color};'
+            f'<a href="https://dmarc-compass.ch/partner-werden" style="color:{brand_color};'
             'text-decoration:none;font-weight:600;">→ Partnerprogramm ansehen</a> &nbsp;·&nbsp; '
-            f'<a href="https://dmarc-geeks.ch/tool" style="color:{brand_color};'
+            f'<a href="https://dmarc-compass.ch/tool" style="color:{brand_color};'
             'text-decoration:none;font-weight:600;">→ Tool im Detail</a>'
             '</div></td></tr></table>'
         )
@@ -355,9 +355,9 @@ def _industry_cta_html(industry: str, brand_color: str = "#2563eb") -> str:
             'Patientendaten, und je nach Verband (FMH/SSO/mfe) konkrete IT-Sicherheits-'
             'Vorgaben. Wir machen <strong>Mail-Infrastruktur + M365-Tenant-Audits</strong> '
             'für Healthcare ab CHF 690 — inkl. HIN-Anbindung wenn nötig.<br><br>'
-            f'<a href="https://dmarc-geeks.ch/services/healthcare-audit" style="color:#0d9488;'
+            f'<a href="https://dmarc-compass.ch/services/healthcare-audit" style="color:#0d9488;'
             'text-decoration:none;font-weight:600;">→ Healthcare-IT-Audit ansehen</a> &nbsp;·&nbsp; '
-            f'<a href="https://dmarc-geeks.ch/services/hin" style="color:#0d9488;'
+            f'<a href="https://dmarc-compass.ch/services/hin" style="color:#0d9488;'
             'text-decoration:none;font-weight:600;">→ HIN-Service</a>'
             '</div></td></tr></table>'
         )
@@ -377,7 +377,7 @@ def _industry_cta_html(industry: str, brand_color: str = "#2563eb") -> str:
             'stunde. Wir machen <strong>komplette IT-Begleitung</strong> für eure Praxis '
             '— Mail, Praxis-Software, Cloud, Video, Dokumentation. Audit ab CHF 690, '
             'Komplett-Setup ab CHF 2490.<br><br>'
-            f'<a href="https://dmarc-geeks.ch/services/psychotherapie-it" '
+            f'<a href="https://dmarc-compass.ch/services/psychotherapie-it" '
             'style="color:#7c3aed;text-decoration:none;font-weight:600;">→ Psychotherapie-IT ansehen</a>'
             '</div></td></tr></table>'
         )
@@ -396,9 +396,9 @@ def _industry_cta_html(industry: str, brand_color: str = "#2563eb") -> str:
             'drohen revDSG-Bussgelder (bis CHF 250\'000) und ASCA/OdA AM-Probleme. '
             'Wir machen einen <strong>spezifischen Mini-Audit</strong> für eure Praxis '
             'ab CHF 590 — inkl. DSG-Dokumentation.<br><br>'
-            f'<a href="https://dmarc-geeks.ch/services/therapie-audit" style="color:#65a30d;'
+            f'<a href="https://dmarc-compass.ch/services/therapie-audit" style="color:#65a30d;'
             'text-decoration:none;font-weight:600;">→ KomplMed-Audit ansehen</a> &nbsp;·&nbsp; '
-            f'<a href="https://dmarc-geeks.ch/services/dmarc" style="color:#65a30d;'
+            f'<a href="https://dmarc-compass.ch/services/dmarc" style="color:#65a30d;'
             'text-decoration:none;font-weight:600;">→ Mail-Setup-Service</a>'
             '</div></td></tr></table>'
         )
@@ -417,9 +417,9 @@ def _industry_cta_html(industry: str, brand_color: str = "#2563eb") -> str:
             'nachweisen können — bei Audit, Inspection, ISAE 3402. Wir machen den '
             '<strong>FINMA-Compliance-Audit für Mail-Infrastruktur</strong> mit Audit-Brief '
             'für deine Prüfer ab CHF 1490.<br><br>'
-            f'<a href="https://dmarc-geeks.ch/services/finma-audit" style="color:#dc2626;'
+            f'<a href="https://dmarc-compass.ch/services/finma-audit" style="color:#dc2626;'
             'text-decoration:none;font-weight:600;">→ FINMA-Audit ansehen</a> &nbsp;·&nbsp; '
-            f'<a href="https://dmarc-geeks.ch/services/dmarc" style="color:#dc2626;'
+            f'<a href="https://dmarc-compass.ch/services/dmarc" style="color:#dc2626;'
             'text-decoration:none;font-weight:600;">→ DMARC-Implementation</a>'
             '</div></td></tr></table>'
         )
@@ -432,14 +432,14 @@ def _industry_cta_plain(industry: str) -> str:
             "\n\n🛠 Du bist IT-Dienstleister? Verdiene mit:\n"
             "Unser Multi-Tenant DMARC-Analyzer verwaltet das DMARC-Setup deiner Endkunden "
             "zentral — eigene Subdomain, dein Branding. Reseller-Pakete ab CHF 199/Mo.\n"
-            "→ https://dmarc-geeks.ch/partner-werden\n"
+            "→ https://dmarc-compass.ch/partner-werden\n"
         )
     elif industry == "healthcare":
         return (
             "\n\n⚕️ Healthcare-Sonderfall: HIN + DSG-Patientendaten\n"
             "Praxen/Kliniken/Therapeut*innen haben besondere Anforderungen (HIN-Anschluss, "
             "DSG, Verband-Vorgaben). Healthcare-IT-Audit ab CHF 690.\n"
-            "→ https://dmarc-geeks.ch/services/healthcare-audit\n"
+            "→ https://dmarc-compass.ch/services/healthcare-audit\n"
         )
     elif industry == "psychotherapie":
         return (
@@ -448,7 +448,7 @@ def _industry_cta_plain(industry: str) -> str:
             "Schweigepflicht nach StGB 321, Anordnungsmodell-Korrespondenz, revDSG für "
             "Therapie-Notizen, DSG-konforme Video-Sprechstunde. Komplett-IT-Beratung "
             "ab CHF 690 (Audit) bis CHF 2490 (Komplett-Setup).\n"
-            "→ https://dmarc-geeks.ch/services/psychotherapie-it\n"
+            "→ https://dmarc-compass.ch/services/psychotherapie-it\n"
         )
     elif industry == "therapie":
         return (
@@ -456,14 +456,14 @@ def _industry_cta_plain(industry: str) -> str:
             "Naturheilpraxis/TCM/Osteopathie/Kinesiologie: Patientendaten sind besonders "
             "schützenswert (revDSG Art. 5 lit. c, Bussgelder bis CHF 250'000). "
             "Mini-Audit für Naturheil-Praxen ab CHF 590.\n"
-            "→ https://dmarc-geeks.ch/services/therapie-audit\n"
+            "→ https://dmarc-compass.ch/services/therapie-audit\n"
         )
     elif industry == "finma":
         return (
             "\n\n🏛 FINMA-Aufsicht: Mail-Sicherheit als Compliance-Pflicht\n"
             "FINMA-Rundschreiben 2023/1 + 2018/3 fordern Mail-Authentifizierung als Teil "
             "der ICT-Sicherheit. FINMA-Compliance-Audit ab CHF 1490.\n"
-            "→ https://dmarc-geeks.ch/services/finma-audit\n"
+            "→ https://dmarc-compass.ch/services/finma-audit\n"
         )
     return ""
 
@@ -521,7 +521,7 @@ Ist null Verpflichtung. Antworte einfach mit Wunsch-Slot oder ruf direkt an: +41
 
 Liebe Grüsse
 Nils Lappenbusch
-DMARC Geeks · https://dmarc-geeks.ch
+DMARC Compass · https://dmarc-compass.ch
 """,
     },
     2: {
@@ -535,7 +535,7 @@ Ich wollte heute aber noch einen Punkt erwähnen den ich öfters höre: viele KM
 Ich hab dafür eine ganz konkrete Check-Liste gebaut — 10 Punkte, alle selbst prüfbar in 30 Minuten. Wenn du mir kurz Bescheid gibst, schicke ich dir die PDF.
 
 Plus: hier ein Direkt-Link auf eure aktuelle Diagnose:
-  https://dmarc-geeks.ch/check?domain={domain}
+  https://dmarc-compass.ch/check?domain={domain}
 
 Liebe Grüsse
 Nils Lappenbusch
@@ -551,14 +551,14 @@ das ist meine letzte Mail zu dem Thema, versprochen.
 Mail-Sicherheit ist nicht jedermanns Priorität — ich versteh's. Wenn ihr es trotzdem irgendwann anpacken wollt, hier ist meine Kontakt-Info nochmal für die Schublade:
 
   Nils Lappenbusch
-  DMARC Geeks
+  DMARC Compass
   +41 77 950 31 52
   nils@dmarc-geeks.ch
-  https://dmarc-geeks.ch/services/dmarc
+  https://dmarc-compass.ch/services/dmarc
 
 Falls du gerade nicht buchen aber meine Cheatsheets im Postfach haben willst:
-  https://dmarc-geeks.ch/wissen
-  https://dmarc-geeks.ch/blog
+  https://dmarc-compass.ch/wissen
+  https://dmarc-compass.ch/blog
 
 Sonst alles Gute mit eurem Setup —
 
@@ -732,7 +732,7 @@ def render_cold_mail_html(domain: str, score: dict, *, first_name: str = "",
     )
 
     # Snapshot-CTA-Box (auffaelliger Button + Link zum 1-Pager)
-    snapshot_url = f"https://dmarc-geeks.ch/check?domain={domain}&print=true"
+    snapshot_url = f"https://dmarc-compass.ch/check?domain={domain}&print=true"
     cta_box = (
         f'<table cellpadding="0" cellspacing="0" border="0" style="width:100%;'
         f'margin:24px 0;border-collapse:separate;">'
@@ -803,24 +803,22 @@ def render_cold_mail_html(domain: str, score: dict, *, first_name: str = "",
   <table cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #e2e8f0;padding-top:18px;margin-top:6px;width:100%;">
     <tr>
       <td valign="middle" style="padding-right:14px;width:50px;">
-        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DMARC Geeks" width="48" height="48">
+        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DMARC Compass" width="48" height="48">
           <defs><linearGradient id="dgCm" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
           <rect width="40" height="40" rx="9" fill="url(#dgCm)"/>
           <path d="M10 17 L10 28 Q10 30 12 30 L28 30 Q30 30 30 28 L30 17 L20 23 Z" fill="#fff"/>
-          <circle cx="15" cy="13" r="3" fill="none" stroke="#fff" stroke-width="1.6"/>
-          <circle cx="25" cy="13" r="3" fill="none" stroke="#fff" stroke-width="1.6"/>
-          <line x1="18" y1="13" x2="22" y2="13" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="20" cy="10.5" r="5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M22.9 7.6 L21 11.6 L17.1 13.4 L19 9.4 Z" fill="#fff"/>
         </svg>
       </td>
       <td valign="middle" style="font-size:13px;line-height:1.55;color:#475569;">
         <div style="color:#1f2937;font-size:14.5px;font-weight:700;">Nils Lappenbusch</div>
-        <div style="color:#64748b;font-size:12.5px;margin:2px 0 6px 0;">DMARC Geeks · Mail-Security für KMU</div>
+        <div style="color:#64748b;font-size:12.5px;margin:2px 0 6px 0;">DMARC Compass · Mail-Security für KMU</div>
         <div style="font-size:12.5px;">
           <span style="font-weight:600;color:#16a34a;">📞 +41 77 950 31 52</span>
           &nbsp;·&nbsp;
           <a href="mailto:nils@dmarc-geeks.ch" style="color:#2563eb;text-decoration:none;">nils@dmarc-geeks.ch</a>
           &nbsp;·&nbsp;
-          <a href="https://dmarc-geeks.ch" style="color:#2563eb;text-decoration:none;">dmarc-geeks.ch</a>
+          <a href="https://dmarc-compass.ch" style="color:#2563eb;text-decoration:none;">dmarc-compass.ch</a>
         </div>
       </td>
     </tr>

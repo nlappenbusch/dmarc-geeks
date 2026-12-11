@@ -55,7 +55,7 @@ def main() -> int:
         print(f"   Mail-From: {sender}\n")
     else:
         sender = TEST_SENDER or "lab-test@example.com"
-        # Note: MX für dmarc-geeks.ch ist kaputt (fehlender trailing dot in zone).
+        # Note: MX für dmarc-compass.ch ist kaputt (fehlender trailing dot in zone).
         # Direkt an die bekannte Mailcow-IP gehen.
         mx_host = "162.55.89.34"  # mail.pc4play.de
         print(f"-> Cold-SMTP-Submit {mx_host}:25 (kein SMTP_AUTH gesetzt)")

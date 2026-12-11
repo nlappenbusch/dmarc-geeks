@@ -135,7 +135,7 @@ def _notify_operators_about_mailtest(test: MailTest, breakdown) -> None:
         score = test.score or 0
         grade = ("A" if score >= 9 else "B" if score >= 7 else
                   "C" if score >= 5 else "D" if score >= 3 else "F")
-        base_url = (s.base_url or "https://dmarc-geeks.ch").rstrip("/")
+        base_url = (s.base_url or "https://dmarc-compass.ch").rstrip("/")
         result_url = f"{base_url}/mailtest/{test.token}"
 
         # Top-3 Issues fuer den Operator

@@ -20,7 +20,7 @@ def render_email(template: str, **context) -> str:
     colliding with the positional argument.
     """
     # Default branding context — overridable per call
-    context.setdefault("brand_name", "DMARC Geeks")
+    context.setdefault("brand_name", "DMARC Compass")
     context.setdefault("brand_logo", None)
     context.setdefault("brand_color", "#2563eb")
     return templates.get_template(f"email/{template}.html").render(**context)
@@ -29,9 +29,9 @@ def render_email(template: str, **context) -> str:
 def brand_for(reseller) -> dict:
     """Build the branding context dict for a Reseller. Falls back to platform default."""
     if reseller is None or getattr(reseller, "is_platform", False):
-        return {"brand_name": "DMARC Geeks", "brand_logo": None, "brand_color": "#2563eb"}
+        return {"brand_name": "DMARC Compass", "brand_logo": None, "brand_color": "#2563eb"}
     return {
-        "brand_name": reseller.app_name or "DMARC Geeks",
+        "brand_name": reseller.app_name or "DMARC Compass",
         "brand_logo": reseller.logo_url,
         "brand_color": reseller.brand_color or "#2563eb",
     }

@@ -27,7 +27,7 @@ log = logging.getLogger(__name__)
 
 OVERPASS_API = "https://overpass-api.de/api/interpreter"
 CRT_SH_API = "https://crt.sh/"
-USER_AGENT = "DMARCGeeksProspectBot/1.0 (+https://dmarc-geeks.ch)"
+USER_AGENT = "DMARCCompassProspectBot/1.0 (+https://dmarc-compass.ch)"
 
 
 class DiscoveryError(Exception):

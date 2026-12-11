@@ -78,26 +78,26 @@ async def subscribe(request: Request, db: Session = Depends(get_db)):
     try:
         from .. import mail as mail_mod
         s = get_settings()
-        base = (s.base_url or "https://dmarc-geeks.ch").rstrip("/")
+        base = (s.base_url or "https://dmarc-compass.ch").rstrip("/")
         confirm_url = f"{base}/newsletter/confirm?token={sub.confirm_token}"
         text = (
             f"Hallo,\n\n"
-            f"du hast dich beim DMARC Geeks Wissens-Newsletter angemeldet. "
+            f"du hast dich beim DMARC Compass Wissens-Newsletter angemeldet. "
             f"Damit wir dir wirklich Mails schicken duerfen, bestaetige bitte deine Adresse:\n\n"
             f"  {confirm_url}\n\n"
             f"Falls du das nicht warst, ignorier diese Mail.\n\n"
-            f"Liebe Gruesse\nDMARC Geeks\n"
+            f"Liebe Gruesse\nDMARC Compass\n"
         )
         html = mail_mod.render_email(
             "newsletter_confirm",
             confirm_url=confirm_url,
-            brand_name="DMARC Geeks",
+            brand_name="DMARC Compass",
             brand_color="#2563eb",
             brand_logo=None,
         )
         mail_mod.send_mail(
             to=email,
-            subject="Bitte bestaetige deine Newsletter-Anmeldung - DMARC Geeks",
+            subject="Bitte bestaetige deine Newsletter-Anmeldung - DMARC Compass",
             text=text, html=html,
         )
     except Exception as e:  # noqa: BLE001

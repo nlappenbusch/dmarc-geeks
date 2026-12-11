@@ -252,7 +252,7 @@ async def unlock_detail(token: str, request: Request, db: Session = Depends(get_
             f"  Score:           {test.score:.2f}\n"
             f"  Test-IP:         {ip}\n"
             f"  Test-Token:      {test.token}\n\n"
-            f"-> Resultat: https://dmarc-geeks.ch/mailtest/{test.token}\n"
+            f"-> Resultat: https://dmarc-compass.ch/mailtest/{test.token}\n"
         )
         mail_mod.send_mail(to=rcpts, subject=subj, text=text, reply_to=email)
     except Exception as e:  # noqa: BLE001
@@ -345,7 +345,7 @@ def embed_mailtest_code(request: Request,
                           user: User | None = Depends(current_user_optional)):
     """Code-Generator: zeigt einen Partner wie er das Widget einbettet."""
     s = get_settings()
-    base = s.base_url.rstrip("/") if s.base_url else "https://dmarc-geeks.ch"
+    base = s.base_url.rstrip("/") if s.base_url else "https://dmarc-compass.ch"
     return render(request, "mailtest_embed_code.html",
                    user=user, tenant=user.tenant if user else None,
                    active=None, base_url=base)

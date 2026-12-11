@@ -183,7 +183,7 @@ async def snapshot_submit(request: Request, db: Session = Depends(get_db)):
 
     # Mails versenden
     s = get_settings()
-    base_url = s.base_url.rstrip("/") or "https://dmarc-geeks.ch"
+    base_url = s.base_url.rstrip("/") or "https://dmarc-compass.ch"
     report_url = f"{base_url}/check?domain={domain}&print=true"
 
     # Mail 1: an den Lead (mit Link zum Bericht)
@@ -199,7 +199,7 @@ async def snapshot_submit(request: Request, db: Session = Depends(get_db)):
             actions=actions[:3],
             report_url=report_url,
             base_url=base_url,
-            brand_name="DMARC Geeks", brand_color="#2563eb",
+            brand_name="DMARC Compass", brand_color="#2563eb",
             brand_logo=f"{base_url}/static/logo.svg",
         )
         snapshot_text = (
@@ -210,7 +210,7 @@ async def snapshot_submit(request: Request, db: Session = Depends(get_db)):
             + ("\n".join(f"  - {a}" for a in actions[:3]) if actions else "  (keine kritischen Punkte)")
             + f"\n\nKompletter Bericht (PDF-druckbar):\n{report_url}\n\n"
             f"Fragen? Antworte einfach auf diese Mail.\n\n"
-            f"Liebe Gruesse\nDMARC Geeks\n"
+            f"Liebe Gruesse\nDMARC Compass\n"
             f"-- \n{base_url}\n"
         )
         mail_mod.send_mail(

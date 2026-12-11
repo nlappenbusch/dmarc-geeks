@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Schickt eine Test-Mail an den dmarc-geeks Mail-Tester.
+"""Schickt eine Test-Mail an den DMARC Compass Mail-Tester.
 
 Nutzt SMTP von dem Anbieter deiner Wahl (Gmail App-Password, dein Mailcow,
 oder ein anderer SMTP-Server).
@@ -62,8 +62,8 @@ def main() -> int:
 
     body_text = args.body or (
         "Hallo,\n\n"
-        "dies ist eine Test-Mail an den dmarc-geeks Mail-Tester.\n"
-        "Der Score wird gleich auf https://dmarc-geeks.ch/mailtest/<token> sichtbar.\n\n"
+        "dies ist eine Test-Mail an den DMARC Compass Mail-Tester.\n"
+        "Der Score wird gleich auf https://dmarc-compass.ch/mailtest/<token> sichtbar.\n\n"
         "Falls du diese Mail aus Versehen bekommst — bitte ignorieren, ist nur "
         "ein automatischer Sanity-Check.\n\n"
         "Beste Grüsse,\n"
@@ -86,7 +86,7 @@ def main() -> int:
             "<html><body style='font-family:-apple-system,Segoe UI,Inter,sans-serif;color:#1f2937;'>"
             f"<p>{body_text.replace(chr(10), '<br>')}</p>"
             "<p style='color:#94a3b8;font-size:12px;'>"
-            "Generiert mit <code>send_mailtest.py</code> · dmarc-geeks.ch"
+            "Generiert mit <code>send_mailtest.py</code> · dmarc-compass.ch"
             "</p></body></html>"
         )
         msg.add_alternative(body_html, subtype="html")
@@ -122,7 +122,7 @@ def main() -> int:
         return 1
 
     print(f"✓ Mail an {args.to} via {host}:{port} verschickt.")
-    print(f"  Check Status: https://dmarc-geeks.ch{(' /admin/system' if 'mt-' in args.to else '')}")
+    print(f"  Check Status: https://dmarc-compass.ch{(' /admin/system' if 'mt-' in args.to else '')}")
     return 0
 
 
