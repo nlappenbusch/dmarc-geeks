@@ -669,8 +669,12 @@ def score_check(result: dict) -> dict:
 
     dkim = result.get("dkim") or []
     if dkim:
+        namen = ", ".join(
+            d.get("selector", "?") + ("" if d.get("valid", True) else " (leer/widerrufen)")
+            for d in dkim)
         sc["checks"]["dkim"] = {"status": "ok",
-            "label": f"DKIM gefunden ({len(dkim)} Selektor{'en' if len(dkim) != 1 else ''})", "points": 25}
+            "label": f"DKIM gefunden ({len(dkim)} Selektor{'en' if len(dkim) != 1 else ''}: {namen})",
+            "selectors": [d.get("selector") for d in dkim], "points": 25}
     else:
         sc["checks"]["dkim"] = {"status": "fail",
             "label": "Keine DKIM-Selektoren gefunden — fehlt oder unbekannter Selektor-Name", "points": 0}
